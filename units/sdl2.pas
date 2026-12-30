@@ -330,14 +330,16 @@ end;
 {$IFDEF WINDOWS}
 //from "sdl_thread.h"
 
-function SDL_CreateThread2(fn: TSDL_ThreadFunction; name: PAnsiChar;
-  data: Pointer): PSDL_Thread; overload;
+{ With SDL_RUNTIME_LOADING the original functions are variables, which cannot be
+  overloaded. Therefore the short versions need a different name in this case. }
+function {$IFNDEF SDL_RUNTIME_LOADING} SDL_CreateThread {$ELSE} SDL_CreateThread2 {$ENDIF} (
+  fn: TSDL_ThreadFunction; name: PAnsiChar; data: Pointer): PSDL_Thread; overload;
 begin
   Result := SDL_CreateThread(fn,name,data,nil,nil);
 end;
 
-function SDL_CreateThreadWithStackSize2(fn: TSDL_ThreadFunction;
-  name: PAnsiChar; const stacksize: csize_t; data: Pointer
+function {$IFNDEF SDL_RUNTIME_LOADING} SDL_CreateThreadWithStackSize {$ELSE} SDL_CreateThreadWithStackSize2 {$ENDIF} (
+  fn: TSDL_ThreadFunction; name: PAnsiChar; const stacksize: csize_t; data: Pointer
   ): PSDL_Thread; overload;
 begin
   Result := SDL_CreateThreadWithStackSize(

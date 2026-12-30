@@ -183,7 +183,8 @@ const
 type
   PPUDPSocket = ^PUDPSocket;
   PUDPSocket = ^TUDPSocket;
-  TUDPSocket = record
+  TUDPSocket = ^_UDPSocket;
+  _UDPSocket = record
   end;
 
   PPUDPPacket = ^PUDPPacket;
@@ -303,13 +304,15 @@ procedure SDLNet_UDP_Close(sock: TUDPSocket) cdecl; external SDLNet_LibName {$IF
 type
   PPSDLNet_SocketSet = ^PSDLNet_SocketSet;
   PSDLNet_SocketSet = ^TSDLNet_SocketSet;
-  TSDLNet_SocketSet = record
+  TSDLNet_SocketSet = ^_SDLNet_SocketSet;
+  _SDLNet_SocketSet = record
   end;
 
   {* Any network socket can be safely cast to this socket type *}
   PPSDLNet_GenericSocket = ^PSDLNet_GenericSocket;
   PSDLNet_GenericSocket = ^TSDLNet_GenericSocket;
-  TSDLNet_GenericSocket = record
+  TSDLNet_GenericSocket = ^_SDLNet_GenericSocket;
+  _SDLNet_GenericSocket = record
     ready: cint;
   end;
 
@@ -317,7 +320,7 @@ type
    This returns a socket set for up to 'maxsockets' sockets, or NULL if
    the function ran out of memory.
 *}
-function SDLNet_AllocSocketSet(maxsockets: cint): TSDLNet_GenericSocket cdecl; external SDLNet_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDLNet_AllocSocketSet' {$ENDIF} {$ENDIF};
+function SDLNet_AllocSocketSet(maxsockets: cint): TSDLNet_SocketSet cdecl; external SDLNet_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDLNet_AllocSocketSet' {$ENDIF} {$ENDIF};
 
 {* Add a socket to a set of sockets to be checked for available data *}
 function SDLNet_AddSocket(set_: TSDLNet_SocketSet; sock: TSDLNet_GenericSocket): cint cdecl; external SDLNet_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDLNet_AddSocket' {$ENDIF} {$ENDIF};
@@ -403,7 +406,7 @@ end;
 
 function SDLNet_SocketReady(sock: TSDLNet_GenericSocket): cint;
 begin
-  Result := sock.ready;
+  Result := Ord((sock <> nil) and (sock^.ready <> 0));
 end;
 
 (*

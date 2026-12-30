@@ -400,7 +400,7 @@ type
     vendor_id: cuint16;   {**< the USB vendor ID of this joystick *}
     product_id: cuint16;  {**< the USB product ID of this joystick *}
     padding: cuint16;     {**< unused *}
-    button_mask: cuint16; {**< A mask of which buttons are valid for this controller
+    button_mask: cuint32; {**< A mask of which buttons are valid for this controller
                              e.g. (1 << SDL_CONTROLLER_BUTTON_A) *}
     axis_mask: cuint32;   {**< A mask of which axes are valid for this controller
                              e.g. (1 << SDL_CONTROLLER_AXIS_LEFTX) *}

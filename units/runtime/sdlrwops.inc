@@ -91,7 +91,7 @@ type
 
   TStdio = record
     autoclose: TSDL_Bool;
-    fp: file;               // Is this appropriate? C FILE --> Pascal file
+    fp: Pointer;            // C: FILE*
   end;
   
   TMem = record
@@ -105,7 +105,7 @@ type
     data2: Pointer;
   end;
 
-  TSDL_RWops = packed record
+  TSDL_RWops = record
     size: TSize;
     seek: TSeek;
     read: TRead;
@@ -114,7 +114,8 @@ type
 
     _type: cuint32;
 
-    case hidden: cint of
+    // "hidden" is only the name of the union in C, there is no such field.
+    case cint of
       {$IFDEF ANDROID}
       0: (androidio: TAndroidIO);
       {$ENDIF}

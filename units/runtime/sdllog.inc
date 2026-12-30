@@ -176,7 +176,7 @@ var
 
 
 type
-  TSDL_LogMessageV_proc = procedure(category: TSDL_LogCategory; priority: TSDL_LogPriority; const fmt: PAnsiChar; ap: array of const); cdecl;
+  TSDL_LogMessageV_proc = procedure(category: TSDL_LogCategory; priority: TSDL_LogPriority; const fmt: PAnsiChar; ap: Pointer {va_list}); cdecl;
 var
 {**
  *  \brief Log a message with the specified category and priority.

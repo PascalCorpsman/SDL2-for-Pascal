@@ -193,7 +193,7 @@ var
 
 
 type
-  TSDL_UnionFRect_func = function(const a, b: PSDL_FRect; result: PSDL_FRect): TSDL_Bool; cdecl;
+  TSDL_UnionFRect_proc = procedure(const a, b: PSDL_FRect; result: PSDL_FRect); cdecl;
 var
 {**
  * Calculate the union of two rectangles with float precision.
@@ -205,7 +205,7 @@ var
  *
  * \since This function is available since SDL 2.0.22.
  *}
-  SDL_UnionFRect : TSDL_UnionFRect_func = Nil;
+  SDL_UnionFRect : TSDL_UnionFRect_proc = Nil;
 
 
 type

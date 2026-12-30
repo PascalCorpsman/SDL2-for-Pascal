@@ -533,7 +533,7 @@ Type
 
 
 type
-  TSDL_WinRTGetFSPathUNICODE_func = function(pathT
+  TSDL_WinRTGetFSPathUNICODE_func = function(pathType: TSDL_WinRT_Path): PWideChar; cdecl;
 var
   {**
    *  \brief Retrieves a WinRT defined path on the local file system
@@ -555,7 +555,7 @@ var
 
 
 type
-  TSDL_WinRTGetFSPathUTF8_func = function(pathT
+  TSDL_WinRTGetFSPathUTF8_func = function(pathType: TSDL_WinRT_Path): PAnsiChar; cdecl;
 var
   {**
    *  \brief Retrieves a WinRT defined path on the local file system
@@ -577,7 +577,7 @@ var
 
 
 type
-  TSDL_WinRTGetDeviceFamily_func = function(): TS
+  TSDL_WinRTGetDeviceFamily_func = function(): TSDL_WinRT_DeviceFamily; cdecl;
 var
 {**
  * Detects the device family of WinRT platform at runtime.

@@ -23,7 +23,7 @@ function SDL_AtomicTryLock(lock: PSDL_SpinLock): TSDL_bool; cdecl;
 {**
  * Lock a spin lock by setting it to a non-zero value.
  *}
-function SDL_AtomicLock(lock: PSDL_SpinLock): TSDL_bool; cdecl;
+procedure SDL_AtomicLock(lock: PSDL_SpinLock); cdecl;
 	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AtomicLock' {$ENDIF} {$ENDIF};
 
 {**

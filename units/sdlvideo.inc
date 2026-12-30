@@ -756,7 +756,7 @@ function SDL_GetWindowBordersSize(window: PSDL_Window; top, left, bottom, right:
    * \sa SDL_CreateWindow
    * \sa SDL_GetWindowSize
    *}
-procedure SDL_GetWindowSizeInPixels(window: PSDL_Window; w, h: pcuint); cdecl;
+procedure SDL_GetWindowSizeInPixels(window: PSDL_Window; w, h: pcint); cdecl;
   external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowSizeInPixels' {$ENDIF} {$ENDIF};
 
   {**
@@ -1099,7 +1099,7 @@ function SDL_GetWindowMouseGrab(window: PSDL_Window): TSDL_Bool; cdecl;
    *  SDL_GetWindowMouseRect()
    *}
 
-procedure SDL_SetWindowMouseRect(window: PSDL_Window; rect: PSDL_Rect); cdecl;
+function SDL_SetWindowMouseRect(window: PSDL_Window; rect: PSDL_Rect): cint; cdecl;
   external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowMouseRect' {$ENDIF} {$ENDIF};
 
   {**

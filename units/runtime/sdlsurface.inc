@@ -63,7 +63,7 @@ type
    *}
    PPSDL_Blit = ^PSDL_Blit;
    PSDL_Blit = ^TSDL_Blit;
-   TSDL_Blit = function(src: PSDL_Surface; srcrect: PSDL_Rect; dst: PSDL_Surface; dstrect: PSDL_Rect): cint;
+   TSDL_Blit = function(src: PSDL_Surface; srcrect: PSDL_Rect; dst: PSDL_Surface; dstrect: PSDL_Rect): cint; cdecl;
 
 type
   {**
@@ -565,7 +565,7 @@ var
 
 
 type
-  TSDL_SoftStretch_func = function(src: PSDL_Surface; const srcrect: PSDL_Rect; dst: PSDL_Surface; const dstrect: PSDL_Surface): cint; cdecl;
+  TSDL_SoftStretch_func = function(src: PSDL_Surface; const srcrect: PSDL_Rect; dst: PSDL_Surface; const dstrect: PSDL_Rect): cint; cdecl;
 var
   {**
    *  Perform a fast, low quality, stretch blit between two surfaces of the

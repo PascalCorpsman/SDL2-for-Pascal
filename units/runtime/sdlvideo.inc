@@ -816,7 +816,7 @@ var
 
 
 type
-  TSDL_GetWindowSizeInPixels_proc = procedure(window: PSDL_Window; w, h: pcuint); cdecl;
+  TSDL_GetWindowSizeInPixels_proc = procedure(window: PSDL_Window; w, h: pcint); cdecl;
 var
   {**
    * Get the size of a window in pixels.
@@ -1226,7 +1226,7 @@ var
 
 
 type
-  TSDL_SetWindowMouseRect_proc = procedure(window: PSDL_Window; rect: PSDL_Rect); cdecl;
+  TSDL_SetWindowMouseRect_func = function(window: PSDL_Window; rect: PSDL_Rect): cint; cdecl;
 var
   {**
    *  Confines the cursor to the specified area of a window.
@@ -1236,7 +1236,7 @@ var
    *
    *  SDL_GetWindowMouseRect()
    *}
-  SDL_SetWindowMouseRect : TSDL_SetWindowMouseRect_proc = Nil;
+  SDL_SetWindowMouseRect : TSDL_SetWindowMouseRect_func = Nil;
 
 
 type

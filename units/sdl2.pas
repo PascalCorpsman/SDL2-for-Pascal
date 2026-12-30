@@ -67,9 +67,17 @@ unit sdl2;
  statically linked into the project. After that you need to call the
  SDL_LoadLib function by your application before using any SDL2 library calls.
 
- "WARNING: This is an experimental feature! Many functions are not prepared to be
- loaded at runtime, check beforehand if a function is translated already.
- You can help adding functions by simply replacing
+ WARNING: This is an experimental feature! Please note the following:
+
+ - All SDL functions are variables (function pointers). In the FPC modes FPC and
+   OBJFPC you need to add brackets if you call a function without parameters
+   within an expression, e.g. "Ticks := SDL_GetTicks();".
+
+ - SDL_LoadLib requires SDL 2.0.14 or later. Functions which got added to SDL
+   later on are nil if the loaded library does not contain them. They are marked
+   as "optional" in sdl_runtime_linking.inc. Check them by Assigned() before use.
+
+ To add a new function you need to replace
 
  { --- describing comment ---}
  function SDL_CreateWindowAndRenderer(width: cint32; height: cint32; window_flags: cuint32; window: PPSDL_Window; renderer: PPSDL_Renderer): cint32; cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateWindowAndRenderer' {$ENDIF} {$ENDIF};
@@ -82,11 +90,12 @@ unit sdl2;
  { --- describing comment ---}
  SDL_CreateWindowAndRenderer: TSDL_CreateWindowAndRenderer_func = nil;
 
- And you need to register the function in sdl_runtime_linking.inc by uncommenting
- (or adding if not already in the list). For this example I must add:
+ in the runtime folder and register the function in sdl_runtime_linking.inc:
 
- SDL_CreateWindowAndRenderer := TSDL_CreateWindowAndRenderer_func(GetProcAddress(LibHandle, 'SDL_CreateWindowAndRenderer'));
- if not Assigned(SDL_CreateWindowAndRenderer) then Result := False;"
+ SDL_CreateWindowAndRenderer := TSDL_CreateWindowAndRenderer_func(GetSDLSymbol('SDL_CreateWindowAndRenderer'));
+ if not Assigned(SDL_CreateWindowAndRenderer) then Result := False;
+
+ Leave out the second line if the function was added after SDL 2.0.14.
 *)
 //{$DEFINE SDL_RUNTIME_LOADING}
 
@@ -130,7 +139,7 @@ const
   {$IFDEF UNIX}
     {$IFDEF DARWIN}
       SDL_LibName = 'libSDL2.dylib';
-      {$IFDEF FPC}
+      {$IF DEFINED(FPC) AND NOT DEFINED(SDL_RUNTIME_LOADING)}
         {$LINKLIB libSDL2}
       {$ENDIF}
     {$ELSE}
@@ -145,7 +154,7 @@ const
 
   {$IFDEF MACOS}
     SDL_LibName = 'SDL2';
-    {$IFDEF FPC}
+    {$IF DEFINED(FPC) AND NOT DEFINED(SDL_RUNTIME_LOADING)}
       {$linklib libSDL2}
     {$ENDIF}
   {$ENDIF}
@@ -203,48 +212,48 @@ const
 
 {$ELSE}
 
-{$I runtime/sdlstdinc.inc}
-{$I runtime/sdlversion.inc}              // 2.0.14
-{$I runtime/sdlerror.inc}                // 2.0.14
+{$I runtime/sdlstdinc.inc}               // (completed)
+{$I runtime/sdlversion.inc}              // 2.0.14 (completed)
+{$I runtime/sdlerror.inc}                // 2.0.14 (completed)
 {$I runtime/sdlplatform.inc}             // 2.0.14 (completed)
 {$I runtime/sdlpower.inc}                // 2.0.14 (completed)
-{$I runtime/sdlthread.inc}               // 2.30.2
-{$I runtime/sdlatomic.inc}               // 2.0.20
-{$I runtime/sdlmutex.inc}                // 2.26.5
-{$I runtime/sdltimer.inc}                // 2.0.18
+{$I runtime/sdlthread.inc}               // 2.30.2 (completed)
+{$I runtime/sdlatomic.inc}               // 2.0.20 (completed)
+{$I runtime/sdlmutex.inc}                // 2.26.5 (completed)
+{$I runtime/sdltimer.inc}                // 2.0.18 (completed)
 {$I runtime/sdlpixels.inc}               // 2.26.5 (completed)
 {$I runtime/sdlrect.inc}                 // 2.24.0 (completed)
-{$I runtime/sdlrwops.inc}                // 2.0.14
-{$I runtime/sdlaudio.inc}                // 2.26.3
+{$I runtime/sdlrwops.inc}                // 2.0.14 (completed)
+{$I runtime/sdlaudio.inc}                // 2.26.3 (completed)
 {$I runtime/sdlblendmode.inc}            // 2.0.14 (completed)
-{$I runtime/sdlsurface.inc}              // 2.0.14
-{$I runtime/sdlvideo.inc}                // 2.28.0
+{$I runtime/sdlsurface.inc}              // 2.0.14 (completed)
+{$I runtime/sdlvideo.inc}                // 2.28.0 (completed)
 {$I runtime/sdlshape.inc}                // 2.24.0 (completed)
 {$I runtime/sdlhints.inc}                // 2.26.0 (completed)
-{$I runtime/sdlloadso.inc}               // 2.24.1
+{$I runtime/sdlloadso.inc}               // 2.24.1 (completed)
 {$I runtime/sdlmessagebox.inc}           // 2.0.14 (completed)
-{$I runtime/sdlrenderer.inc}             // 2.0.22
+{$I runtime/sdlrenderer.inc}             // 2.0.22 (completed)
 {$I runtime/sdlscancode.inc}             // 2.26.2 (completed)
 {$I runtime/sdlkeycode.inc}              // 2.26.2 (completed)
-{$I runtime/sdlkeyboard.inc}             // 2.24.1
-{$I runtime/sdlmouse.inc}                // 2.0.24
+{$I runtime/sdlkeyboard.inc}             // 2.24.1 (completed)
+{$I runtime/sdlmouse.inc}                // 2.0.24 (completed)
 {$I runtime/sdlguid.inc}                 // 2.24.0 (completed)
 {$I runtime/sdljoystick.inc}             // 2.24.0 (completed)
-{$I runtime/sdlsensor.inc}               // 2.26.0
-{$I runtime/sdlgamecontroller.inc}       // 2.30.0
-{$I runtime/sdlhaptic.inc}               // 2.26.2
-{$I runtime/sdlhidapi.inc}               // 2.0.18
+{$I runtime/sdlsensor.inc}               // 2.26.0 (completed)
+{$I runtime/sdlgamecontroller.inc}       // 2.30.0 (completed)
+{$I runtime/sdlhaptic.inc}               // 2.26.2 (completed)
+{$I runtime/sdlhidapi.inc}               // 2.0.18 (completed)
 {$I runtime/sdltouch.inc}                // 2.24.0 (completed)
 {$I runtime/sdlgesture.inc}              // 2.26.2 (completed)
 {$I runtime/sdlsyswm.inc}                // 2.26.5 (completed)
-{$I runtime/sdlevents.inc}               // 2.24.0
-{$I runtime/sdllocale.inc}               // 2.0.14
+{$I runtime/sdlevents.inc}               // 2.24.0 (completed)
+{$I runtime/sdllocale.inc}               // 2.0.14 (completed)
 {$I runtime/sdlclipboard.inc}            // 2.24.1 (completed)
-{$I runtime/sdlcpuinfo.inc}              // 2.0.14
+{$I runtime/sdlcpuinfo.inc}              // 2.0.14 (completed)
 {$I runtime/sdlfilesystem.inc}           // 2.24.1 (completed)
-{$I runtime/sdllog.inc}                  // 2.0.14
-{$I runtime/sdlmisc.inc}                 // 2.0.14
-{$I runtime/sdlsystem.inc}               // 2.24.0
+{$I runtime/sdllog.inc}                  // 2.0.14 (completed)
+{$I runtime/sdlmisc.inc}                 // 2.0.14 (completed)
+{$I runtime/sdlsystem.inc}               // 2.24.0 (completed)
 {$I runtime/sdl.inc}                     // 2.0.14 (completed)
 
 // Loads the SDL library dynamically at runtime.

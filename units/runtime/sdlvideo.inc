@@ -242,8 +242,10 @@ const
    *  SDL_GetVideoDriver()
    *}
 
-function SDL_GetNumVideoDrivers: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumVideoDrivers' {$ENDIF} {$ENDIF};
+type
+  TSDL_GetNumVideoDrivers_func = function(): cint; cdecl;
+var
+  SDL_GetNumVideoDrivers : TSDL_GetNumVideoDrivers_func = Nil;
 
   type
     TSDL_GetVideoDriver_func = function(index: cint): PAnsiChar; cdecl;
@@ -279,6 +281,9 @@ function SDL_GetNumVideoDrivers: cint; cdecl;
   SDL_VideoInit : TSDL_VideoInit_func = Nil;
 
 
+type
+  TSDL_VideoQuit_proc = procedure(); cdecl;
+var
   {**
    *  Shuts down the video subsystem.
    *
@@ -286,8 +291,7 @@ function SDL_GetNumVideoDrivers: cint; cdecl;
    *  
    *  SDL_VideoInit()
    *}
-procedure SDL_VideoQuit; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_VideoQuit' {$ENDIF} {$ENDIF};
+  SDL_VideoQuit : TSDL_VideoQuit_proc = Nil;
 
   {**
    *  Returns the name of the currently initialized video driver.
@@ -299,8 +303,10 @@ procedure SDL_VideoQuit; cdecl;
    *  SDL_GetVideoDriver()
    *}
 
-function SDL_GetCurrentVideoDriver: PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCurrentVideoDriver' {$ENDIF} {$ENDIF};
+type
+  TSDL_GetCurrentVideoDriver_func = function(): PAnsiChar; cdecl;
+var
+  SDL_GetCurrentVideoDriver : TSDL_GetCurrentVideoDriver_func = Nil;
 
   {**
    *  Returns the number of available video displays.
@@ -308,8 +314,10 @@ function SDL_GetCurrentVideoDriver: PAnsiChar; cdecl;
    *  SDL_GetDisplayBounds()
    *}
 
-function SDL_GetNumVideoDisplays: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumVideoDisplays' {$ENDIF} {$ENDIF};
+type
+  TSDL_GetNumVideoDisplays_func = function(): cint; cdecl;
+var
+  SDL_GetNumVideoDisplays : TSDL_GetNumVideoDisplays_func = Nil;
 
   type
     TSDL_GetDisplayName_func = function(displayIndex: cint): PAnsiChar; cdecl;
@@ -1512,8 +1520,10 @@ var
    *  SDL_DisableScreenSaver()
    *}
 
-function SDL_IsScreenSaverEnabled: TSDL_Bool; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IsScreenSaverEnabled' {$ENDIF} {$ENDIF};
+type
+  TSDL_IsScreenSaverEnabled_func = function(): TSDL_Bool; cdecl;
+var
+  SDL_IsScreenSaverEnabled : TSDL_IsScreenSaverEnabled_func = Nil;
 
   {**
    *  Allow the screen to be blanked by a screensaver
@@ -1522,8 +1532,10 @@ function SDL_IsScreenSaverEnabled: TSDL_Bool; cdecl;
    *  SDL_DisableScreenSaver()
    *}
 
-procedure SDL_EnableScreenSaver; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_EnableScreenSaver' {$ENDIF} {$ENDIF};
+type
+  TSDL_EnableScreenSaver_proc = procedure(); cdecl;
+var
+  SDL_EnableScreenSaver : TSDL_EnableScreenSaver_proc = Nil;
 
   {**
    *  Prevent the screen from being blanked by a screensaver
@@ -1532,8 +1544,10 @@ procedure SDL_EnableScreenSaver; cdecl;
    *  SDL_EnableScreenSaver()
    *}
 
-procedure SDL_DisableScreenSaver; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DisableScreenSaver' {$ENDIF} {$ENDIF};
+type
+  TSDL_DisableScreenSaver_proc = procedure(); cdecl;
+var
+  SDL_DisableScreenSaver : TSDL_DisableScreenSaver_proc = Nil;
 
   {**
    *  OpenGL support functions
@@ -1578,8 +1592,10 @@ var
    *  SDL_GL_LoadLibrary()
    *}
 
-procedure SDL_GL_UnloadLibrary; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_UnloadLibrary' {$ENDIF} {$ENDIF};
+type
+  TSDL_GL_UnloadLibrary_proc = procedure(); cdecl;
+var
+  SDL_GL_UnloadLibrary : TSDL_GL_UnloadLibrary_proc = Nil;
 
 type
   TSDL_GL_ExtensionSupported_func = function(const extension: PAnsiChar): TSDL_Bool; cdecl;
@@ -1645,17 +1661,21 @@ var
   SDL_GL_MakeCurrent : TSDL_GL_MakeCurrent_func = Nil;
 
 
+type
+  TSDL_GL_GetCurrentWindow_func = function(): PSDL_Window; cdecl;
+var
   {**
    *  Get the currently active OpenGL window.
    *}
-function SDL_GL_GetCurrentWindow: PSDL_Window; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_GetCurrentWindow' {$ENDIF} {$ENDIF};
+  SDL_GL_GetCurrentWindow : TSDL_GL_GetCurrentWindow_func = Nil;
 
+type
+  TSDL_GL_GetCurrentContext_func = function(): TSDL_GLContext; cdecl;
+var
   {**
    *  Get the currently active OpenGL context.
    *}
-function SDL_GL_GetCurrentContext: TSDL_GLContext; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_GetCurrentContext' {$ENDIF} {$ENDIF};
+  SDL_GL_GetCurrentContext : TSDL_GL_GetCurrentContext_func = Nil;
 
 
 type
@@ -1711,8 +1731,10 @@ var
    *  SDL_GL_SetSwapInterval()
    *}
 
-function SDL_GL_GetSwapInterval: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_GetSwapInterval' {$ENDIF} {$ENDIF};
+type
+  TSDL_GL_GetSwapInterval_func = function(): cint; cdecl;
+var
+  SDL_GL_GetSwapInterval : TSDL_GL_GetSwapInterval_func = Nil;
 
   type
     TSDL_GL_SwapWindow_proc = procedure(window: PSDL_Window); cdecl;

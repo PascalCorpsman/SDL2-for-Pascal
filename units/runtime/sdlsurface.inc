@@ -614,11 +614,13 @@ var
   SDL_SetYUVConversionMode : TSDL_SetYUVConversionMode_proc = Nil;
 
 
+type
+  TSDL_GetYUVConversionMode_func = function(): TSDL_YUV_CONVERSION_MODE; cdecl;
+var
 {**
  *  \brief Get the YUV conversion mode
  *}
-function SDL_GetYUVConversionMode: TSDL_YUV_CONVERSION_MODE; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetYUVConversionMode' {$ENDIF} {$ENDIF};
+  SDL_GetYUVConversionMode : TSDL_GetYUVConversionMode_func = Nil;
 
 type
   TSDL_GetYUVConversionModeForResolution_func = function(width: cint; height: cint): TSDL_YUV_CONVERSION_MODE; cdecl;

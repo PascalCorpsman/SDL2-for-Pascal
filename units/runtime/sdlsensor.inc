@@ -97,6 +97,9 @@ const
 
 {--- Function prototypes ---}
 
+type
+  TSDL_LockSensors_proc = procedure(); cdecl;
+var
 {**
  * Locking for multi-threaded access to the sensor API
  *
@@ -109,11 +112,16 @@ const
  *
  * \since This function is available since SDL 2.0.14.
  *}
-procedure SDL_LockSensors(); cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LockSensors' {$ENDIF} {$ENDIF};
-procedure SDL_UnlockSensors(); cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnlockSensors' {$ENDIF} {$ENDIF};
+  SDL_LockSensors : TSDL_LockSensors_proc = Nil;
 
+type
+  TSDL_UnlockSensors_proc = procedure(); cdecl;
+var
+  SDL_UnlockSensors : TSDL_UnlockSensors_proc = Nil;
+
+type
+  TSDL_NumSensors_func = function(): cint; cdecl;
+var
 {**
  * Count the number of sensors attached to the system right now.
  *
@@ -121,9 +129,11 @@ procedure SDL_UnlockSensors(); cdecl;
  *
  * \since This function is available since SDL 2.0.9.
  *}
-function SDL_NumSensors(): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_NumSensors' {$ENDIF} {$ENDIF};
+  SDL_NumSensors : TSDL_NumSensors_func = Nil;
 
+type
+  TSDL_SensorGetDeviceName_func = function(device_index: cint): PAnsiChar; cdecl;
+var
 {**
  * Get the implementation dependent name of a sensor.
  *
@@ -132,9 +142,11 @@ function SDL_NumSensors(): cint; cdecl;
  *
  * \since This function is available since SDL 2.0.9.
  *}
-function SDL_SensorGetDeviceName(device_index: cint): PAnsiChar; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SensorGetDeviceName' {$ENDIF} {$ENDIF};
+  SDL_SensorGetDeviceName : TSDL_SensorGetDeviceName_func = Nil;
 
+type
+  TSDL_SensorGetDeviceType_func = function(device_index: cint): TSDL_SensorType; cdecl;
+var
 {**
  * Get the type of a sensor.
  *
@@ -144,9 +156,11 @@ function SDL_SensorGetDeviceName(device_index: cint): PAnsiChar; cdecl;
  *
  * \since This function is available since SDL 2.0.9.
  *}
-function SDL_SensorGetDeviceType(device_index: cint): TSDL_SensorType; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SensorGetDeviceType' {$ENDIF} {$ENDIF};
+  SDL_SensorGetDeviceType : TSDL_SensorGetDeviceType_func = Nil;
 
+type
+  TSDL_SensorGetDeviceNonPortableType_func = function(device_index: cint): cint; cdecl;
+var
 {**
  * Get the platform dependent type of a sensor.
  *
@@ -156,9 +170,11 @@ function SDL_SensorGetDeviceType(device_index: cint): TSDL_SensorType; cdecl;
  *
  * \since This function is available since SDL 2.0.9.
  *}
-function SDL_SensorGetDeviceNonPortableType(device_index: cint): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SensorGetDeviceNonPortableType' {$ENDIF} {$ENDIF};
+  SDL_SensorGetDeviceNonPortableType : TSDL_SensorGetDeviceNonPortableType_func = Nil;
 
+type
+  TSDL_SensorGetDeviceInstanceID_func = function(device_index: cint): TSDL_SensorID; cdecl;
+var
 {**
  * Get the instance ID of a sensor.
  *
@@ -167,9 +183,11 @@ function SDL_SensorGetDeviceNonPortableType(device_index: cint): cint; cdecl;
  *
  * \since This function is available since SDL 2.0.9.
  *}
-function SDL_SensorGetDeviceInstanceID(device_index: cint): TSDL_SensorID; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SensorGetDeviceInstanceID' {$ENDIF} {$ENDIF};
+  SDL_SensorGetDeviceInstanceID : TSDL_SensorGetDeviceInstanceID_func = Nil;
 
+type
+  TSDL_SensorOpen_func = function(device_index: cint): PSDL_Sensor; cdecl;
+var
 {**
  * Open a sensor for use.
  *
@@ -178,9 +196,11 @@ function SDL_SensorGetDeviceInstanceID(device_index: cint): TSDL_SensorID; cdecl
  *
  * \since This function is available since SDL 2.0.9.
  *}
-function SDL_SensorOpen(device_index: cint): PSDL_Sensor; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SensorOpen' {$ENDIF} {$ENDIF};
+  SDL_SensorOpen : TSDL_SensorOpen_func = Nil;
 
+type
+  TSDL_SensorFromInstanceID_func = function(instance_id: TSDL_SensorID): PSDL_Sensor; cdecl;
+var
 {**
  * Return the SDL_Sensor associated with an instance id.
  *
@@ -189,9 +209,11 @@ function SDL_SensorOpen(device_index: cint): PSDL_Sensor; cdecl;
  *
  * \since This function is available since SDL 2.0.9.
  *}
-function SDL_SensorFromInstanceID(instance_id: TSDL_SensorID): PSDL_Sensor; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SensorFromInstanceID' {$ENDIF} {$ENDIF};
+  SDL_SensorFromInstanceID : TSDL_SensorFromInstanceID_func = Nil;
 
+type
+  TSDL_SensorGetName_func = function(sensor: PSDL_Sensor): PAnsiChar; cdecl;
+var
 {**
  * Get the implementation dependent name of a sensor
  *
@@ -200,9 +222,11 @@ function SDL_SensorFromInstanceID(instance_id: TSDL_SensorID): PSDL_Sensor; cdec
  *
  * \since This function is available since SDL 2.0.9.
  *}
-function SDL_SensorGetName(sensor: PSDL_Sensor): PAnsiChar; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SensorGetName' {$ENDIF} {$ENDIF};
+  SDL_SensorGetName : TSDL_SensorGetName_func = Nil;
 
+type
+  TSDL_SensorGetType_func = function(sensor: PSDL_Sensor): TSDL_SensorType; cdecl;
+var
 {**
  * Get the type of a sensor.
  *
@@ -212,9 +236,11 @@ function SDL_SensorGetName(sensor: PSDL_Sensor): PAnsiChar; cdecl;
  *
  * \since This function is available since SDL 2.0.9.
  *}
-function SDL_SensorGetType(sensor: PSDL_Sensor): TSDL_SensorType; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SensorGetType' {$ENDIF} {$ENDIF};
+  SDL_SensorGetType : TSDL_SensorGetType_func = Nil;
 
+type
+  TSDL_SensorGetNonPortableType_func = function(sensor: PSDL_Sensor): cint; cdecl;
+var
 {**
  * Get the platform dependent type of a sensor.
  *
@@ -223,9 +249,11 @@ function SDL_SensorGetType(sensor: PSDL_Sensor): TSDL_SensorType; cdecl;
  *
  * \since This function is available since SDL 2.0.9.
  *}
-function SDL_SensorGetNonPortableType(sensor: PSDL_Sensor): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SensorGetNonPortableType' {$ENDIF} {$ENDIF};
+  SDL_SensorGetNonPortableType : TSDL_SensorGetNonPortableType_func = Nil;
 
+type
+  TSDL_SensorGetInstanceID_func = function(sensor: PSDL_Sensor): TSDL_SensorID; cdecl;
+var
 {**
  * Get the instance ID of a sensor.
  *
@@ -234,9 +262,11 @@ function SDL_SensorGetNonPortableType(sensor: PSDL_Sensor): cint; cdecl;
  *
  * \since This function is available since SDL 2.0.9.
  *}
-function SDL_SensorGetInstanceID(sensor: PSDL_Sensor): TSDL_SensorID; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SensorGetInstanceID' {$ENDIF} {$ENDIF};
+  SDL_SensorGetInstanceID : TSDL_SensorGetInstanceID_func = Nil;
 
+type
+  TSDL_SensorGetData_func = function(sensor: PSDL_Sensor; data: pcfloat; num_values: cint): cint; cdecl;
+var
 {**
  * Get the current state of an opened sensor.
  *
@@ -249,9 +279,11 @@ function SDL_SensorGetInstanceID(sensor: PSDL_Sensor): TSDL_SensorID; cdecl;
  *
  * \since This function is available since SDL 2.0.9.
  *}
-function SDL_SensorGetData(sensor: PSDL_Sensor; data: pcfloat; num_values: cint): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SensorGetData' {$ENDIF} {$ENDIF};
+  SDL_SensorGetData : TSDL_SensorGetData_func = Nil;
 
+type
+  TSDL_SensorGetDataWithTimestamp_func = function(sensor: PSDL_Sensor; timestamp: pcuint64; data: pcfloat; num_values: cint): cint; cdecl;
+var
 {**
  * Get the current state of an opened sensor with the timestamp of the last
  * update.
@@ -267,9 +299,11 @@ function SDL_SensorGetData(sensor: PSDL_Sensor; data: pcfloat; num_values: cint)
  *
  * \since This function is available since SDL 2.26.0.
  *}
-function SDL_SensorGetDataWithTimestamp(sensor: PSDL_Sensor; timestamp: pcuint64; data: pcfloat; num_values: cint): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SensorGetDataWithTimestamp' {$ENDIF} {$ENDIF};
+  SDL_SensorGetDataWithTimestamp : TSDL_SensorGetDataWithTimestamp_func = Nil;
 
+type
+  TSDL_SensorClose_proc = procedure(sensor: PSDL_Sensor); cdecl;
+var
 {**
  * Close a sensor previously opened with SDL_SensorOpen().
  *
@@ -277,9 +311,11 @@ function SDL_SensorGetDataWithTimestamp(sensor: PSDL_Sensor; timestamp: pcuint64
  *
  * \since This function is available since SDL 2.0.9.
  *}
-procedure SDL_SensorClose(sensor: PSDL_Sensor); cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SensorClose' {$ENDIF} {$ENDIF};
+  SDL_SensorClose : TSDL_SensorClose_proc = Nil;
 
+type
+  TSDL_SensorUpdate_proc = procedure(); cdecl;
+var
 {**
  * Update the current state of the open sensors.
  *
@@ -291,5 +327,4 @@ procedure SDL_SensorClose(sensor: PSDL_Sensor); cdecl;
  *
  * \since This function is available since SDL 2.0.9.
  *}
-procedure SDL_SensorUpdate(); cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SensorUpdate' {$ENDIF} {$ENDIF};
+  SDL_SensorUpdate : TSDL_SensorUpdate_proc = Nil;

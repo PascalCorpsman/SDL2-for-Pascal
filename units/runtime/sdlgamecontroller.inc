@@ -92,12 +92,15 @@ type
    *
    *}
 
+type
+  TSDL_GameControllerAddMapping_func = function( mappingString: PAnsiChar ): cint; cdecl;
+var
   {**
    *  Add or update an existing mapping configuration
    *
    *  1 if mapping is added, 0 if updated, -1 on error
    *}
-function SDL_GameControllerAddMapping( mappingString: PAnsiChar ): cint cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GameControllerAddMapping' {$ENDIF} {$ENDIF};
+  SDL_GameControllerAddMapping : TSDL_GameControllerAddMapping_func = Nil;
 
 type
   TSDL_GameControllerAddMappingsFromRW_func = function(rw: PSDL_RWops; freerw: cint32):cint32;
@@ -122,12 +125,15 @@ var
   SDL_GameControllerNumMappings : TSDL_GameControllerNumMappings_func = Nil;
 
 
+type
+  TSDL_GameControllerMappingForGUID_func = function( guid: TSDL_JoystickGUID ): PAnsiChar; cdecl;
+var
   {**
    *  Get a mapping string for a GUID
    *
    *   the mapping string.  Must be freed with SDL_free.  Returns NULL if no mapping is available
    *}
-function SDL_GameControllerMappingForGUID( guid: TSDL_JoystickGUID ): PAnsiChar cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GameControllerMappingForGUID' {$ENDIF} {$ENDIF};
+  SDL_GameControllerMappingForGUID : TSDL_GameControllerMappingForGUID_func = Nil;
 
 type
   TSDL_GameControllerMappingForIndex_func = function(mapping_index: cint): PAnsiChar; cdecl;
@@ -141,12 +147,15 @@ var
   SDL_GameControllerMappingForIndex : TSDL_GameControllerMappingForIndex_func = Nil;
 
 
+type
+  TSDL_GameControllerMapping_func = function( gamecontroller: PSDL_GameController ): PAnsiChar; cdecl;
+var
   {**
    *  Get a mapping string for an open GameController
    *
    *   the mapping string.  Must be freed with SDL_free.  Returns NULL if no mapping is available
    *}
-function SDL_GameControllerMapping( gamecontroller: PSDL_GameController ): PAnsiChar cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GameControllerMapping' {$ENDIF} {$ENDIF};
+  SDL_GameControllerMapping : TSDL_GameControllerMapping_func = Nil;
 
 type
   TSDL_IsGameController_func = function(joystick_index: cint): TSDL_Bool; cdecl;
@@ -247,10 +256,13 @@ var
   SDL_GameControllerFromPlayerIndex : TSDL_GameControllerFromPlayerIndex_func = Nil;
 
 
+type
+  TSDL_GameControllerName_func = function(gamecontroller: PSDL_GameController): PAnsiChar; cdecl;
+var
   {**
    *  Return the name for this currently opened controller
    *}
-function SDL_GameControllerName(gamecontroller: PSDL_GameController): PAnsiChar cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GameControllerName' {$ENDIF} {$ENDIF};
+  SDL_GameControllerName : TSDL_GameControllerName_func = Nil;
 
 type
   TSDL_GameControllerPath_func = function(gamecontroller: PSDL_GameController): PAnsiChar; cdecl;
@@ -387,16 +399,22 @@ var
   SDL_GameControllerGetSteamHandle : TSDL_GameControllerGetSteamHandle_func = Nil;
 
 
+type
+  TSDL_GameControllerGetAttached_func = function(gamecontroller: PSDL_GameController): TSDL_Bool; cdecl;
+var
   {**
    *  Returns SDL_TRUE if the controller has been opened and currently connected,
    *  or SDL_FALSE if it has not.
    *}
-function SDL_GameControllerGetAttached(gamecontroller: PSDL_GameController): TSDL_Bool cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GameControllerGetAttached' {$ENDIF} {$ENDIF};
+  SDL_GameControllerGetAttached : TSDL_GameControllerGetAttached_func = Nil;
 
+type
+  TSDL_GameControllerGetJoystick_func = function(gamecontroller: PSDL_GameController): PSDL_Joystick; cdecl;
+var
   {**
    *  Get the underlying joystick object used by a controller
    *}
-function SDL_GameControllerGetJoystick(gamecontroller: PSDL_GameController): PSDL_Joystick cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GameControllerGetJoystick' {$ENDIF} {$ENDIF};
+  SDL_GameControllerGetJoystick : TSDL_GameControllerGetJoystick_func = Nil;
 
 type
    TSDL_GameControllerEventState_func = function(state: cint): cint cdecl;
@@ -412,13 +430,16 @@ var
    *}
   SDL_GameControllerEventState: TSDL_GameControllerEventState_func = Nil;
 
+type
+  TSDL_GameControllerUpdate_proc = procedure(); cdecl;
+var
   {**
    *  Update the current state of the open game controllers.
    *
    *  This is called automatically by the event loop if any game controller
    *  events are enabled.
    *}
-procedure SDL_GameControllerUpdate() cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GameControllerUpdate' {$ENDIF} {$ENDIF};
+  SDL_GameControllerUpdate : TSDL_GameControllerUpdate_proc = Nil;
 
   {**
    *  The list of axes available from a controller
@@ -438,20 +459,29 @@ const
   SDL_CONTROLLER_AXIS_TRIGGERRIGHT = TSDL_GameControllerAxis(5);
   SDL_CONTROLLER_AXIS_MAX = TSDL_GameControllerAxis(6);
 
+type
+  TSDL_GameControllerGetAxisFromString_func = function(pchString: PAnsiChar): TSDL_GameControllerAxis; cdecl;
+var
   {**
    *  turn this string into a axis mapping
    *}
-function SDL_GameControllerGetAxisFromString(pchString: PAnsiChar): TSDL_GameControllerAxis cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GameControllerGetAxisFromString' {$ENDIF} {$ENDIF};
+  SDL_GameControllerGetAxisFromString : TSDL_GameControllerGetAxisFromString_func = Nil;
 
+type
+  TSDL_GameControllerGetStringForAxis_func = function(axis: TSDL_GameControllerAxis): PAnsiChar; cdecl;
+var
   {**
    *  turn this axis enum into a string mapping
    *}
-function SDL_GameControllerGetStringForAxis(axis: TSDL_GameControllerAxis): PAnsiChar cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GameControllerGetStringForAxis' {$ENDIF} {$ENDIF};
+  SDL_GameControllerGetStringForAxis : TSDL_GameControllerGetStringForAxis_func = Nil;
 
+type
+  TSDL_GameControllerGetBindForAxis_func = function(gamecontroller: PSDL_GameController; axis: TSDL_GameControllerAxis): TSDL_GameControllerButtonBind; cdecl;
+var
   {**
    *  Get the SDL joystick layer binding for this controller button mapping
    *}
-function SDL_GameControllerGetBindForAxis(gamecontroller: PSDL_GameController; axis: TSDL_GameControllerAxis): TSDL_GameControllerButtonBind cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GameControllerGetBindForAxis' {$ENDIF} {$ENDIF};
+  SDL_GameControllerGetBindForAxis : TSDL_GameControllerGetBindForAxis_func = Nil;
 
 type
   TSDL_GameControllerHasAxis_func = function(gamecontroller: PSDL_GameController; axis: TSDL_GameControllerAxis): TSDL_Bool; cdecl;
@@ -509,20 +539,29 @@ const
   SDL_CONTROLLER_BUTTON_TOUCHPAD      = TSDL_GameControllerButton(20); {**< PS4/PS5 touchpad button *}
   SDL_CONTROLLER_BUTTON_MAX           = TSDL_GameControllerButton(21);
 
+type
+  TSDL_GameControllerGetButtonFromString_func = function(pchString: PAnsiChar): TSDL_GameControllerButton; cdecl;
+var
   {**
    *  turn this string into a button mapping
    *}
-function SDL_GameControllerGetButtonFromString(pchString: PAnsiChar): TSDL_GameControllerButton cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GameControllerGetButtonFromString' {$ENDIF} {$ENDIF};
+  SDL_GameControllerGetButtonFromString : TSDL_GameControllerGetButtonFromString_func = Nil;
 
+type
+  TSDL_GameControllerGetStringForButton_func = function(button: TSDL_GameControllerButton): PAnsiChar; cdecl;
+var
   {**
    *  turn this button enum into a string mapping
    *}
-function SDL_GameControllerGetStringForButton(button: TSDL_GameControllerButton): PAnsiChar cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GameControllerGetStringForButton' {$ENDIF} {$ENDIF};
+  SDL_GameControllerGetStringForButton : TSDL_GameControllerGetStringForButton_func = Nil;
 
+type
+  TSDL_GameControllerGetBindForButton_func = function(gamecontroller: PSDL_GameController; button: TSDL_GameControllerButton): TSDL_GameControllerButtonBind; cdecl;
+var
 {**
  *  Get the SDL joystick layer binding for this controller button mapping
  *}
-function SDL_GameControllerGetBindForButton(gamecontroller: PSDL_GameController; button: TSDL_GameControllerButton): TSDL_GameControllerButtonBind cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GameControllerGetBindForButton' {$ENDIF} {$ENDIF};
+  SDL_GameControllerGetBindForButton : TSDL_GameControllerGetBindForButton_func = Nil;
 
 type
   TSDL_GameControllerHasButton_func = function(gamecontroller: PSDL_GameController; button: TSDL_GameControllerButton): TSDL_Bool; cdecl;

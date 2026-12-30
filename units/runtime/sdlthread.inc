@@ -228,6 +228,9 @@ var
   SDL_GetThreadName : TSDL_GetThreadName_func = Nil;
 
 
+type
+  TSDL_ThreadID_func = function(): TSDL_ThreadID; cdecl;
+var
   {**
  * Get the thread identifier for the current thread.
  *
@@ -244,8 +247,7 @@ var
  *
  * \sa SDL_GetThreadID
  *}
-function SDL_ThreadID: TSDL_ThreadID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ThreadID' {$ENDIF}{$ENDIF};
+  SDL_ThreadID : TSDL_ThreadID_func = Nil;
 
 type
   TSDL_GetThreadID_func = function(thread: PSDL_Thread): TSDL_ThreadID; cdecl;
@@ -366,6 +368,9 @@ var
   SDL_DetachThread : TSDL_DetachThread_proc = Nil;
 
 
+type
+  TSDL_TLSCreate_func = function(): TSDL_TLSID; cdecl;
+var
   {**
  * Create a piece of thread-local storage.
  *
@@ -379,8 +384,7 @@ var
  * \sa SDL_TLSGet
  * \sa SDL_TLSSet
  *}
-function SDL_TLSCreate: TSDL_TLSID; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_TLSCreate' {$ENDIF} {$ENDIF};
+  SDL_TLSCreate : TSDL_TLSCreate_func = Nil;
 
 type
   TSDL_TLSGet_func = function(id: TSDL_TLSID): Pointer; cdecl;
@@ -438,11 +442,13 @@ var
   SDL_TLSSet : TSDL_TLSSet_func = Nil;
 
 
+type
+  TSDL_TLSCleanup_proc = procedure(); cdecl;
+var
 {**
  * Cleanup all TLS data for this thread.
  *
  * \since This function is available since SDL 2.0.16.
  *}
-procedure SDL_TLSCleanup; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_TLSCleanup' {$ENDIF} {$ENDIF};
+  SDL_TLSCleanup : TSDL_TLSCleanup_proc = Nil;
 

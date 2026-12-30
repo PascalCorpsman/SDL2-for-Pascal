@@ -711,21 +711,38 @@ type
    *  This function is thread-safe.
    *}
 
-  function SDL_PeepEvents(events: PSDL_Event; numevents: cint32; action: TSDL_EventAction; minType, maxType: TSDL_EventType): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PeepEvents' {$ENDIF} {$ENDIF};
+type
+  TSDL_PeepEvents_func = function(events: PSDL_Event; numevents: cint32; action: TSDL_EventAction; minType, maxType: TSDL_EventType): cint32; cdecl;
+var
+  SDL_PeepEvents : TSDL_PeepEvents_func = Nil;
 
   {**
    *  Checks to see if certain event types are in the event queue.
    *}
 
-  function SDL_HasEvent(type_: TSDL_EventType): TSDL_Bool  cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasEvent' {$ENDIF} {$ENDIF};
-  function SDL_HasEvents(minType, maxType: TSDL_EventType): TSDL_Bool cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasEvents' {$ENDIF} {$ENDIF};
+type
+  TSDL_HasEvent_func = function(type_: TSDL_EventType): TSDL_Bool; cdecl;
+var
+  SDL_HasEvent : TSDL_HasEvent_func = Nil;
+
+type
+  TSDL_HasEvents_func = function(minType, maxType: TSDL_EventType): TSDL_Bool; cdecl;
+var
+  SDL_HasEvents : TSDL_HasEvents_func = Nil;
 
   {**
    *  This function clears events from the event queue
    *}
 
-  procedure SDL_FlushEvent(type_: TSDL_EventType) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_FlushEvent' {$ENDIF} {$ENDIF};
-  procedure SDL_FlushEvents(minType, maxType: TSDL_EventType) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_FlushEvents' {$ENDIF} {$ENDIF};
+type
+  TSDL_FlushEvent_proc = procedure(type_: TSDL_EventType); cdecl;
+var
+  SDL_FlushEvent : TSDL_FlushEvent_proc = Nil;
+
+type
+  TSDL_FlushEvents_proc = procedure(minType, maxType: TSDL_EventType); cdecl;
+var
+  SDL_FlushEvents : TSDL_FlushEvents_proc = Nil;
 
   type
     TSDL_PollEvent_func = function (event: PSDL_Event): cint32 cdecl;
@@ -749,7 +766,10 @@ type
    *  stored in that area.
    *}
 
-  function SDL_WaitEvent(event: PSDL_Event): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WaitEvent' {$ENDIF} {$ENDIF};
+type
+  TSDL_WaitEvent_func = function(event: PSDL_Event): cint32; cdecl;
+var
+  SDL_WaitEvent : TSDL_WaitEvent_func = Nil;
 
   {**
    *  Waits until the specified timeout (in milliseconds) for the next
@@ -761,7 +781,10 @@ type
    *  stored in that area.
    *}
  
-  function SDL_WaitEventTimeout(event: PSDL_Event; timeout: cint32): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_WaitEventTimeout' {$ENDIF} {$ENDIF};
+type
+  TSDL_WaitEventTimeout_func = function(event: PSDL_Event; timeout: cint32): cint32; cdecl;
+var
+  SDL_WaitEventTimeout : TSDL_WaitEventTimeout_func = Nil;
 
   {**
    *  Add an event to the event queue.
@@ -770,7 +793,10 @@ type
    *  was full or there was some other error.
    *}
 
-  function SDL_PushEvent(event: PSDL_Event): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PumpEvents' {$ENDIF} {$ENDIF};
+type
+  TSDL_PushEvent_func = function(event: PSDL_Event): cint32; cdecl;
+var
+  SDL_PushEvent : TSDL_PushEvent_func = Nil;
 
 type
   PPSDL_EventFilter = ^PSDL_EventFilter;
@@ -802,33 +828,48 @@ type
    *  internal queue and be delivered to the application at the next event poll.
    *}
  
-  procedure SDL_SetEventFilter(filter: TSDL_EventFilter; userdata: Pointer) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetEventFilter' {$ENDIF} {$ENDIF};
+type
+  TSDL_SetEventFilter_proc = procedure(filter: TSDL_EventFilter; userdata: Pointer); cdecl;
+var
+  SDL_SetEventFilter : TSDL_SetEventFilter_proc = Nil;
 
   {**
    *  Return the current event filter - can be used to "chain" filters.
    *  If there is no event filter set, this function returns SDL_FALSE.
    *}
 
-  function SDL_GetEventFilter(var filter: TSDL_EventFilter; var userdata: Pointer): TSDL_Bool cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetEventFilter' {$ENDIF} {$ENDIF};
+type
+  TSDL_GetEventFilter_func = function(var filter: TSDL_EventFilter; var userdata: Pointer): TSDL_Bool; cdecl;
+var
+  SDL_GetEventFilter : TSDL_GetEventFilter_func = Nil;
 
   {**
    *  Add a function which is called when an event is added to the queue.
    *}
  
-  procedure SDL_AddEventWatch(filter: TSDL_EventFilter; userdata: Pointer) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AddEventWatch' {$ENDIF} {$ENDIF};
+type
+  TSDL_AddEventWatch_proc = procedure(filter: TSDL_EventFilter; userdata: Pointer); cdecl;
+var
+  SDL_AddEventWatch : TSDL_AddEventWatch_proc = Nil;
 
   {**
    *  Remove an event watch function added with SDL_AddEventWatch()
    *}
  
-  procedure SDL_DelEventWatch(filter: TSDL_EventFilter; userdata: Pointer) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DelEventWatch' {$ENDIF} {$ENDIF};
+type
+  TSDL_DelEventWatch_proc = procedure(filter: TSDL_EventFilter; userdata: Pointer); cdecl;
+var
+  SDL_DelEventWatch : TSDL_DelEventWatch_proc = Nil;
 
   {**
    *  Run the filter function on the current event queue, removing any
    *  events for which the filter returns 0.
    *}
 
-  procedure SDL_FilterEvents(filter: TSDL_EventFilter; userdata: Pointer) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_FilterEvents' {$ENDIF} {$ENDIF};
+type
+  TSDL_FilterEvents_proc = procedure(filter: TSDL_EventFilter; userdata: Pointer); cdecl;
+var
+  SDL_FilterEvents : TSDL_FilterEvents_proc = Nil;
 
 const
 
@@ -861,4 +902,7 @@ var
    *  returns (Uint32)-1
    *}
 
-  function SDL_RegisterEvents(numevents: cint32): cuint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RegisterEvents' {$ENDIF} {$ENDIF};
+type
+  TSDL_RegisterEvents_func = function(numevents: cint32): cuint32; cdecl;
+var
+  SDL_RegisterEvents : TSDL_RegisterEvents_func = Nil;

@@ -31,6 +31,9 @@ type
 
 { Function prototypes  }
 
+type
+  TSDL_GetKeyboardFocus_func = function(): PSDL_Window; cdecl;
+var
 {*
  * Query the window which currently has keyboard focus.
  *
@@ -38,8 +41,7 @@ type
  *
  * \since This function is available since SDL 2.0.0.
   }
-function SDL_GetKeyboardFocus: PSDL_Window; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetKeyboardFocus' {$ENDIF} {$ENDIF};
+  SDL_GetKeyboardFocus : TSDL_GetKeyboardFocus_func = Nil;
 
 type
   TSDL_GetKeyboardState_func = function(numkeys: pcint): pcuint8; cdecl;
@@ -76,6 +78,9 @@ var
   SDL_GetKeyboardState : TSDL_GetKeyboardState_func = Nil;
 
 
+type
+  TSDL_ResetKeyboard_proc = procedure(); cdecl;
+var
 {*
  * Clear the state of the keyboard
  *
@@ -85,9 +90,11 @@ var
  *
  * \sa SDL_GetKeyboardState
   }
-procedure SDL_ResetKeyboard; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ResetKeyboard' {$ENDIF} {$ENDIF};
+  SDL_ResetKeyboard : TSDL_ResetKeyboard_proc = Nil;
 
+type
+  TSDL_GetModState_func = function(): TSDL_Keymod; cdecl;
+var
 {*
  * Get the current key modifier state for the keyboard.
  *
@@ -99,8 +106,7 @@ procedure SDL_ResetKeyboard; cdecl;
  * \sa SDL_GetKeyboardState
  * \sa SDL_SetModState
   }
-function SDL_GetModState: TSDL_Keymod; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetModState' {$ENDIF} {$ENDIF};
+  SDL_GetModState : TSDL_GetModState_func = Nil;
 
 type
   TSDL_SetModState_proc = procedure(modstate: TSDL_Keymod); cdecl;
@@ -253,6 +259,9 @@ var
   SDL_GetKeyFromName : TSDL_GetKeyFromName_func = Nil;
 
 
+type
+  TSDL_StartTextInput_proc = procedure(); cdecl;
+var
 {*
  * Start accepting Unicode text input events.
  *
@@ -268,9 +277,11 @@ var
  * \sa SDL_SetTextInputRect
  * \sa SDL_StopTextInput
   }
-procedure SDL_StartTextInput; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_StartTextInput' {$ENDIF} {$ENDIF};
+  SDL_StartTextInput : TSDL_StartTextInput_proc = Nil;
 
+type
+  TSDL_IsTextInputActive_func = function(): TSDL_bool; cdecl;
+var
 {*
  * Check whether or not Unicode text input events are enabled.
  *
@@ -280,9 +291,11 @@ procedure SDL_StartTextInput; cdecl;
  *
  * \sa SDL_StartTextInput
   }
-function SDL_IsTextInputActive: TSDL_bool; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IsTextInputActive' {$ENDIF} {$ENDIF};
+  SDL_IsTextInputActive : TSDL_IsTextInputActive_func = Nil;
 
+type
+  TSDL_StopTextInput_proc = procedure(); cdecl;
+var
 {*
  * Stop receiving any text input events.
  *
@@ -290,9 +303,11 @@ function SDL_IsTextInputActive: TSDL_bool; cdecl;
  *
  * \sa SDL_StartTextInput
   }
-procedure SDL_StopTextInput; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_StopTextInput' {$ENDIF} {$ENDIF};
+  SDL_StopTextInput : TSDL_StopTextInput_proc = Nil;
 
+type
+  TSDL_ClearComposition_proc = procedure(); cdecl;
+var
 {*
  * Dismiss the composition window/IME without disabling the subsystem.
  *
@@ -301,16 +316,17 @@ procedure SDL_StopTextInput; cdecl;
  * \sa SDL_StartTextInput
  * \sa SDL_StopTextInput
   }
-procedure SDL_ClearComposition; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ClearComposition' {$ENDIF} {$ENDIF};
+  SDL_ClearComposition : TSDL_ClearComposition_proc = Nil;
 
+type
+  TSDL_IsTextInputShown_func = function(): TSDL_bool; cdecl;
+var
 {*
  * Returns if an IME Composite or Candidate window is currently shown.
  *
  * \since This function is available since SDL 2.0.22.
   }
-function SDL_IsTextInputShown: TSDL_bool; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_IsTextInputShown' {$ENDIF} {$ENDIF};
+  SDL_IsTextInputShown : TSDL_IsTextInputShown_func = Nil;
 
 type
   TSDL_SetTextInputRect_proc = procedure(rect: PSDL_Rect); cdecl;
@@ -336,6 +352,9 @@ var
   SDL_SetTextInputRect : TSDL_SetTextInputRect_proc = Nil;
 
 
+type
+  TSDL_HasScreenKeyboardSupport_func = function(): TSDL_bool; cdecl;
+var
 {*
  * Check whether the platform has screen keyboard support.
  *
@@ -347,8 +366,7 @@ var
  * \sa SDL_StartTextInput
  * \sa SDL_IsScreenKeyboardShown
   }
-function SDL_HasScreenKeyboardSupport: TSDL_bool; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HasScreenKeyboardSupport' {$ENDIF} {$ENDIF};
+  SDL_HasScreenKeyboardSupport : TSDL_HasScreenKeyboardSupport_func = Nil;
 
 type
   TSDL_IsScreenKeyboardShown_func = function(window: PSDL_Window): TSDL_bool; cdecl;

@@ -106,6 +106,9 @@ type
 
   {* Function prototypes *}
 
+type
+  TSDL_GetNumRenderDrivers_func = function(): cint32; cdecl;
+var
   {**
    *  Get the number of 2D rendering drivers available for the current
    *  display.
@@ -117,8 +120,11 @@ type
    *   SDL_GetRenderDriverInfo()
    *   SDL_CreateRenderer()
    *}
-function SDL_GetNumRenderDrivers: cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumRenderDrivers' {$ENDIF} {$ENDIF};
+  SDL_GetNumRenderDrivers : TSDL_GetNumRenderDrivers_func = Nil;
 
+type
+  TSDL_GetRenderDriverInfo_func = function(index: cint32; info: PSDL_RendererInfo): cint32; cdecl;
+var
   {**
    *  Get information about a specific 2D rendering driver for the current
    *  display.
@@ -131,8 +137,11 @@ function SDL_GetNumRenderDrivers: cint32 cdecl; external SDL_LibName {$IFDEF DEL
    *
    *   SDL_CreateRenderer()
    *}
-function SDL_GetRenderDriverInfo(index: cint32; info: PSDL_RendererInfo): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderDriverInfo' {$ENDIF} {$ENDIF};
+  SDL_GetRenderDriverInfo : TSDL_GetRenderDriverInfo_func = Nil;
 
+type
+  TSDL_CreateWindowAndRenderer_func = function(width: cint32; height: cint32; window_flags: cuint32; window: PPSDL_Window; renderer: PPSDL_Renderer): cint32; cdecl;
+var
   {**
    *  Create a window and default renderer
    *
@@ -144,8 +153,11 @@ function SDL_GetRenderDriverInfo(index: cint32; info: PSDL_RendererInfo): cint32
    *
    *   0 on success, or -1 on error
    *}
-function SDL_CreateWindowAndRenderer(width: cint32; height: cint32; window_flags: cuint32; window: PPSDL_Window; renderer: PPSDL_Renderer): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateWindowAndRenderer' {$ENDIF} {$ENDIF};
+  SDL_CreateWindowAndRenderer : TSDL_CreateWindowAndRenderer_func = Nil;
 
+type
+  TSDL_CreateRenderer_func = function(window: PSDL_Window; index: cint32; flags: cuint32): PSDL_Renderer; cdecl;
+var
   {**
    *  Create a 2D rendering context for a window.
    *
@@ -160,8 +172,11 @@ function SDL_CreateWindowAndRenderer(width: cint32; height: cint32; window_flags
    *   SDL_GetRendererInfo()
    *   SDL_DestroyRenderer()
    *}
-function SDL_CreateRenderer(window: PSDL_Window; index: cint32; flags: cuint32): PSDL_Renderer cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateRenderer' {$ENDIF} {$ENDIF};
+  SDL_CreateRenderer : TSDL_CreateRenderer_func = Nil;
 
+type
+  TSDL_CreateSoftwareRenderer_func = function(surface: PSDL_Surface): PSDL_Renderer; cdecl;
+var
   {**
    *  Create a 2D software rendering context for a surface.
    *
@@ -172,29 +187,43 @@ function SDL_CreateRenderer(window: PSDL_Window; index: cint32; flags: cuint32):
    *   SDL_CreateRenderer()
    *   SDL_DestroyRenderer()
    *}
-function SDL_CreateSoftwareRenderer(surface: PSDL_Surface): PSDL_Renderer cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateSoftwareRenderer' {$ENDIF} {$ENDIF};
+  SDL_CreateSoftwareRenderer : TSDL_CreateSoftwareRenderer_func = Nil;
 
+type
+  TSDL_GetRenderer_func = function(window: PSDL_Window): PSDL_Renderer; cdecl;
+var
   {**
    *  Get the renderer associated with a window.
    *}
-function SDL_GetRenderer(window: PSDL_Window): PSDL_Renderer cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderer' {$ENDIF} {$ENDIF};
+  SDL_GetRenderer : TSDL_GetRenderer_func = Nil;
 
+type
+  TSDL_RenderGetWindow_func = function(renderer: PSDL_Renderer): PSDL_Window; cdecl;
+var
 {**
  * Get the window associated with a renderer.
  *}
-function SDL_RenderGetWindow(renderer: PSDL_Renderer): PSDL_Window; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderGetWindow' {$ENDIF} {$ENDIF};
+  SDL_RenderGetWindow : TSDL_RenderGetWindow_func = Nil;
 
+type
+  TSDL_GetRendererInfo_func = function(renderer: PSDL_Renderer; info: PSDL_RendererInfo): cint32; cdecl;
+var
   {**
    *  Get information about a rendering context.
    *}
-function SDL_GetRendererInfo(renderer: PSDL_Renderer; info: PSDL_RendererInfo): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRendererInfo' {$ENDIF} {$ENDIF};
+  SDL_GetRendererInfo : TSDL_GetRendererInfo_func = Nil;
 
+type
+  TSDL_GetRendererOutputSize_func = function(renderer: PSDL_Renderer; w: pcint; h: pcint): cint32; cdecl;
+var
   {**
    *  Get the output size of a rendering context.
    *}
-function SDL_GetRendererOutputSize(renderer: PSDL_Renderer; w: pcint; h: pcint): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRendererOutputSize' {$ENDIF} {$ENDIF};
+  SDL_GetRendererOutputSize : TSDL_GetRendererOutputSize_func = Nil;
 
+type
+  TSDL_CreateTexture_func = function(renderer: PSDL_Renderer; format: cuint32; access: cint32; w: cint32; h: cint32): PSDL_Texture; cdecl;
+var
   {**
    *  Create a texture for a rendering context.
    *
@@ -212,8 +241,11 @@ function SDL_GetRendererOutputSize(renderer: PSDL_Renderer; w: pcint; h: pcint):
    *  SDL_UpdateTexture()
    *  SDL_DestroyTexture()
    *}
-function SDL_CreateTexture(renderer: PSDL_Renderer; format: cuint32; access: cint32; w: cint32; h: cint32): PSDL_Texture cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateTexture' {$ENDIF} {$ENDIF};
+  SDL_CreateTexture : TSDL_CreateTexture_func = Nil;
 
+type
+  TSDL_CreateTextureFromSurface_func = function(renderer: PSDL_Renderer; surface: PSDL_Surface): PSDL_Texture; cdecl;
+var
   {**
    *  Create a texture from an existing surface.
    *
@@ -227,8 +259,11 @@ function SDL_CreateTexture(renderer: PSDL_Renderer; format: cuint32; access: cin
    *   SDL_QueryTexture()
    *   SDL_DestroyTexture()
    *}
-function SDL_CreateTextureFromSurface(renderer: PSDL_Renderer; surface: PSDL_Surface): PSDL_Texture cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateTextureFromSurface' {$ENDIF} {$ENDIF};
+  SDL_CreateTextureFromSurface : TSDL_CreateTextureFromSurface_func = Nil;
 
+type
+  TSDL_QueryTexture_func = function(texture: PSDL_Texture; format: pcuint32; access: pcint; w: pcint; h: pcint): cint32; cdecl;
+var
   {**
    *  Query the attributes of a texture
    *
@@ -242,8 +277,11 @@ function SDL_CreateTextureFromSurface(renderer: PSDL_Renderer; surface: PSDL_Sur
    *
    *   0 on success, or -1 if the texture is not valid.
    *}
-function SDL_QueryTexture(texture: PSDL_Texture; format: pcuint32; access: pcint; w: pcint; h: pcint): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_QueryTexture' {$ENDIF} {$ENDIF};
+  SDL_QueryTexture : TSDL_QueryTexture_func = Nil;
 
+type
+  TSDL_SetTextureColorMod_func = function(texture: PSDL_Texture; r: cuint8; g: cuint8; b: cuint8): cint32; cdecl;
+var
   {**
    *  Set an additional color value used in render copy operations.
    *
@@ -257,8 +295,11 @@ function SDL_QueryTexture(texture: PSDL_Texture; format: pcuint32; access: pcint
    *
    *   SDL_GetTextureColorMod()
    *}
-function SDL_SetTextureColorMod(texture: PSDL_Texture; r: cuint8; g: cuint8; b: cuint8): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTextureColorMod' {$ENDIF} {$ENDIF};
+  SDL_SetTextureColorMod : TSDL_SetTextureColorMod_func = Nil;
 
+type
+  TSDL_GetTextureColorMod_func = function(texture: PSDL_Texture; r: pcuint8; g: pcuint8; b: pcuint8): cint32; cdecl;
+var
   {**
    *  Get the additional color value used in render copy operations.
    *
@@ -271,8 +312,11 @@ function SDL_SetTextureColorMod(texture: PSDL_Texture; r: cuint8; g: cuint8; b: 
    *
    *   SDL_SetTextureColorMod()
    *}
-function SDL_GetTextureColorMod(texture: PSDL_Texture; r: pcuint8; g: pcuint8; b: pcuint8): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTextureColorMod' {$ENDIF} {$ENDIF};
+  SDL_GetTextureColorMod : TSDL_GetTextureColorMod_func = Nil;
 
+type
+  TSDL_SetTextureAlphaMod_func = function(texture: PSDL_Texture; alpha: cuint8): cint32; cdecl;
+var
   {**
    *  Set an additional alpha value used in render copy operations.
    *
@@ -284,8 +328,11 @@ function SDL_GetTextureColorMod(texture: PSDL_Texture; r: pcuint8; g: pcuint8; b
    *
    *   SDL_GetTextureAlphaMod()
    *}
-function SDL_SetTextureAlphaMod(texture: PSDL_Texture; alpha: cuint8): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTextureAlphaMod' {$ENDIF} {$ENDIF};
+  SDL_SetTextureAlphaMod : TSDL_SetTextureAlphaMod_func = Nil;
 
+type
+  TSDL_GetTextureAlphaMod_func = function(texture: PSDL_Texture; alpha: pcuint8): cint32; cdecl;
+var
   {**
    *  Get the additional alpha value used in render copy operations.
    *
@@ -296,8 +343,11 @@ function SDL_SetTextureAlphaMod(texture: PSDL_Texture; alpha: cuint8): cint32 cd
    *
    *   SDL_SetTextureAlphaMod()
    *}
-function SDL_GetTextureAlphaMod(texture: PSDL_Texture; alpha: pcuint8): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTextureAlphaMod' {$ENDIF} {$ENDIF};
+  SDL_GetTextureAlphaMod : TSDL_GetTextureAlphaMod_func = Nil;
 
+type
+  TSDL_SetTextureBlendMode_func = function(texture: PSDL_Texture; blendMode: TSDL_BlendMode): cint32; cdecl;
+var
   {**
    *   Set the blend mode used for texture copy operations.
    *
@@ -312,8 +362,11 @@ function SDL_GetTextureAlphaMod(texture: PSDL_Texture; alpha: pcuint8): cint32 c
    *
    *   SDL_GetTextureBlendMode()
    *}
-function SDL_SetTextureBlendMode(texture: PSDL_Texture; blendMode: TSDL_BlendMode): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTextureBlendMode' {$ENDIF} {$ENDIF};
+  SDL_SetTextureBlendMode : TSDL_SetTextureBlendMode_func = Nil;
 
+type
+  TSDL_GetTextureBlendMode_func = function(texture: PSDL_Texture; blendMode: PSDL_BlendMode): cint32; cdecl;
+var
   {**
    *  Get the blend mode used for texture copy operations.
    *
@@ -324,33 +377,44 @@ function SDL_SetTextureBlendMode(texture: PSDL_Texture; blendMode: TSDL_BlendMod
    *
    *   SDL_SetTextureBlendMode()
    *}
-function SDL_GetTextureBlendMode(texture: PSDL_Texture; blendMode: PSDL_BlendMode): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTextureBlendMode' {$ENDIF} {$ENDIF};
+  SDL_GetTextureBlendMode : TSDL_GetTextureBlendMode_func = Nil;
 
+type
+  TSDL_SetTextureScaleMode_func = function(texture: PSDL_Texture; scaleMode: TSDL_ScaleMode): cint; cdecl;
+var
 {**
  * Set the scale mode used for texture scale operations.
  * If the scale mode is not supported, the closest supported mode is chosen.
  *}
-function SDL_SetTextureScaleMode(texture: PSDL_Texture; scaleMode: TSDL_ScaleMode): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTextureScaleMode' {$ENDIF} {$ENDIF};
+  SDL_SetTextureScaleMode : TSDL_SetTextureScaleMode_func = Nil;
 
+type
+  TSDL_GetTextureScaleMode_func = function(texture: PSDL_Texture; scaleMode: PSDL_ScaleMode): cint; cdecl;
+var
 {**
  * Get the scale mode used for texture scale operations.
  *}
-function SDL_GetTextureScaleMode(texture: PSDL_Texture; scaleMode: PSDL_ScaleMode): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTextureScaleMode' {$ENDIF} {$ENDIF};
+  SDL_GetTextureScaleMode : TSDL_GetTextureScaleMode_func = Nil;
 
+type
+  TSDL_SetTextureUserData_func = function(texture: PSDL_Texture; userdata: Pointer): cint; cdecl;
+var
 {**
  * Associate a user-specified pointer with a texture.
  *}
-function SDL_SetTextureUserData(texture: PSDL_Texture; userdata: Pointer): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetTextureUserData' {$ENDIF} {$ENDIF};
+  SDL_SetTextureUserData : TSDL_SetTextureUserData_func = Nil;
 
+type
+  TSDL_GetTextureUserData_func = function(texture: PSDL_Texture): Pointer; cdecl;
+var
 {**
  * Get the user-specified pointer associated with a texture.
  *}
-function SDL_GetTextureUserData(texture: PSDL_Texture): Pointer; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTextureUserData' {$ENDIF} {$ENDIF};
+  SDL_GetTextureUserData : TSDL_GetTextureUserData_func = Nil;
 
+type
+  TSDL_UpdateTexture_func = function(texture: PSDL_Texture; rect: PSDL_Rect; pixels: Pointer; pitch: cint32): cint32; cdecl;
+var
   {**
    *  Update the given texture rectangle with new pixel data.
    *
@@ -364,7 +428,7 @@ function SDL_GetTextureUserData(texture: PSDL_Texture): Pointer; cdecl;
    *
    *   This is a fairly slow function.
    *}
-function SDL_UpdateTexture(texture: PSDL_Texture; rect: PSDL_Rect; pixels: Pointer; pitch: cint32): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UpdateTexture' {$ENDIF} {$ENDIF};
+  SDL_UpdateTexture : TSDL_UpdateTexture_func = Nil;
 
 type
   TSDL_LockTexture_func = function(texture: PSDL_Texture; const rect: PSDL_Rect; pixels: PPointer; pitch: pcint): cint; cdecl;
@@ -408,13 +472,19 @@ var
   SDL_LockTextureToSurface : TSDL_LockTextureToSurface_func = Nil;
 
 
+type
+  TSDL_UnlockTexture_proc = procedure(texture: PSDL_Texture); cdecl;
+var
   {**
    *  Unlock a texture, uploading the changes to video memory, if needed.
    *
    *   SDL_LockTexture()
    *}
-procedure SDL_UnlockTexture(texture: PSDL_Texture) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LockTexture' {$ENDIF} {$ENDIF};
+  SDL_UnlockTexture : TSDL_UnlockTexture_proc = Nil;
 
+type
+  TSDL_RenderTargetSupported_func = function(renderer: PSDL_Renderer): Boolean; cdecl;
+var
   {**
    *  Determines whether a window supports the use of render targets
    *
@@ -422,8 +492,11 @@ procedure SDL_UnlockTexture(texture: PSDL_Texture) cdecl; external SDL_LibName {
    *
    *  SDL_TRUE if supported, SDL_FALSE if not.
    *}
-function SDL_RenderTargetSupported(renderer: PSDL_Renderer): Boolean cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderTargetSupported' {$ENDIF} {$ENDIF};
+  SDL_RenderTargetSupported : TSDL_RenderTargetSupported_func = Nil;
 
+type
+  TSDL_SetRenderTarget_func = function(renderer: PSDL_Renderer; texture: PSDL_Texture): cint32; cdecl;
+var
   {**
    *  Set a texture as the current rendering target.
    *
@@ -434,8 +507,11 @@ function SDL_RenderTargetSupported(renderer: PSDL_Renderer): Boolean cdecl; exte
    *
    *   SDL_GetRenderTarget()
    *}
-function SDL_SetRenderTarget(renderer: PSDL_Renderer; texture: PSDL_Texture): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetRenderTarget' {$ENDIF} {$ENDIF};
+  SDL_SetRenderTarget : TSDL_SetRenderTarget_func = Nil;
 
+type
+  TSDL_GetRenderTarget_func = function(renderer: PSDL_Renderer): PSDL_Texture; cdecl;
+var
   {**
    *  Get the current render target or NULL for the default render target.
    *
@@ -443,8 +519,11 @@ function SDL_SetRenderTarget(renderer: PSDL_Renderer; texture: PSDL_Texture): ci
    *
    *   SDL_SetRenderTarget()
    *}
-function SDL_GetRenderTarget(renderer: PSDL_Renderer): PSDL_Texture cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderTarget' {$ENDIF} {$ENDIF};
+  SDL_GetRenderTarget : TSDL_GetRenderTarget_func = Nil;
 
+type
+  TSDL_RenderSetLogicalSize_func = function(renderer: PSDL_Renderer; w: cint32; h: cint32): cint32; cdecl;
+var
   {**
    *  Set device independent resolution for rendering
    *
@@ -468,8 +547,11 @@ function SDL_GetRenderTarget(renderer: PSDL_Renderer): PSDL_Texture cdecl; exter
    *   SDL_RenderSetScale()
    *   SDL_RenderSetViewport()
    *}
-function SDL_RenderSetLogicalSize(renderer: PSDL_Renderer; w: cint32; h: cint32): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderSetLogicalSize' {$ENDIF} {$ENDIF};
+  SDL_RenderSetLogicalSize : TSDL_RenderSetLogicalSize_func = Nil;
 
+type
+  TSDL_RenderGetLogicalSize_proc = procedure(renderer: PSDL_Renderer; w: pcint; h: pcint); cdecl;
+var
   {**
    *  Get device independent resolution for rendering
    *
@@ -479,8 +561,11 @@ function SDL_RenderSetLogicalSize(renderer: PSDL_Renderer; w: cint32; h: cint32)
    *
    *   SDL_RenderSetLogicalSize()
    *}
-procedure SDL_RenderGetLogicalSize(renderer: PSDL_Renderer; w: pcint; h: pcint) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderGetLogicalSize' {$ENDIF} {$ENDIF};
+  SDL_RenderGetLogicalSize : TSDL_RenderGetLogicalSize_proc = Nil;
 
+type
+  TSDL_RenderSetIntegerScale_func = function(renderer: PSDL_Renderer; enable : TSDL_bool): cint32; cdecl;
+var
 {**
  *  \brief Set whether to force integer scales for resolution-independent rendering
  *
@@ -493,8 +578,11 @@ procedure SDL_RenderGetLogicalSize(renderer: PSDL_Renderer; w: pcint; h: pcint) 
  *
  *  \sa SDL_RenderSetLogicalSize()
  *}
-function SDL_RenderSetIntegerScale(renderer: PSDL_Renderer; enable : TSDL_bool): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderSetIntegerScale' {$ENDIF} {$ENDIF};
+  SDL_RenderSetIntegerScale : TSDL_RenderSetIntegerScale_func = Nil;
 
+type
+  TSDL_RenderGetIntegerScale_func = function(renderer: PSDL_Renderer): TSDL_bool; cdecl;
+var
 {**
  *  \brief Get whether integer scales are forced for resolution-independent rendering
  *
@@ -502,8 +590,11 @@ function SDL_RenderSetIntegerScale(renderer: PSDL_Renderer; enable : TSDL_bool):
  *
  *  \sa SDL_RenderSetIntegerScale()
  *}
-function SDL_RenderGetIntegerScale(renderer: PSDL_Renderer): TSDL_bool cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderGetIntegerScale' {$ENDIF} {$ENDIF};
+  SDL_RenderGetIntegerScale : TSDL_RenderGetIntegerScale_func = Nil;
 
+type
+  TSDL_RenderSetViewport_func = function(renderer: PSDL_Renderer; const rect: PSDL_Rect): cint32; cdecl;
+var
   {**
    *  Set the drawing area for rendering on the current target.
    *
@@ -519,15 +610,21 @@ function SDL_RenderGetIntegerScale(renderer: PSDL_Renderer): TSDL_bool cdecl; ex
    *   SDL_RenderGetViewport()
    *   SDL_RenderSetLogicalSize()
    *}
-function SDL_RenderSetViewport(renderer: PSDL_Renderer; const rect: PSDL_Rect): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderSetViewport' {$ENDIF} {$ENDIF};
+  SDL_RenderSetViewport : TSDL_RenderSetViewport_func = Nil;
 
+type
+  TSDL_RenderGetViewport_proc = procedure(renderer: PSDL_Renderer; rect: PSDL_Rect); cdecl;
+var
   {**
    *  Get the drawing area for the current target.
    *
    *   SDL_RenderSetViewport()
    *}
-procedure SDL_RenderGetViewport(renderer: PSDL_Renderer; rect: PSDL_Rect) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderGetViewport' {$ENDIF} {$ENDIF};
+  SDL_RenderGetViewport : TSDL_RenderGetViewport_proc = Nil;
 
+type
+  TSDL_RenderSetClipRect_func = function(renderer: PSDL_Renderer; rect: PSDL_Rect): cint32; cdecl;
+var
   {**
    *  Set the clip rectangle for the current target.
    *
@@ -539,8 +636,11 @@ procedure SDL_RenderGetViewport(renderer: PSDL_Renderer; rect: PSDL_Rect) cdecl;
    *
    *   SDL_RenderGetClipRect()
    *}
-function SDL_RenderSetClipRect(renderer: PSDL_Renderer; rect: PSDL_Rect): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderSetClipRect' {$ENDIF} {$ENDIF};
+  SDL_RenderSetClipRect : TSDL_RenderSetClipRect_func = Nil;
 
+type
+  TSDL_RenderGetClipRect_proc = procedure(renderer: PSDL_Renderer; rect: PSDL_Rect); cdecl;
+var
   {**
    *  Get the clip rectangle for the current target.
    *
@@ -550,7 +650,7 @@ function SDL_RenderSetClipRect(renderer: PSDL_Renderer; rect: PSDL_Rect): cint32
    *
    *   SDL_RenderSetClipRect()
    *}
-procedure SDL_RenderGetClipRect(renderer: PSDL_Renderer; rect: PSDL_Rect) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderGetClipRect' {$ENDIF} {$ENDIF};
+  SDL_RenderGetClipRect : TSDL_RenderGetClipRect_proc = Nil;
 
 type
   TSDL_RenderIsClipEnabled_func = function(renderer: PSDL_Renderer): TSDL_Bool; cdecl;
@@ -565,6 +665,9 @@ var
   SDL_RenderIsClipEnabled : TSDL_RenderIsClipEnabled_func = Nil;
 
 
+type
+  TSDL_RenderSetScale_func = function(renderer: PSDL_Renderer; scaleX: cfloat; scaleY: cfloat): cint32; cdecl;
+var
   {**
    *  Set the drawing scale for rendering on the current target.
    *
@@ -583,8 +686,11 @@ var
    *   SDL_RenderGetScale()
    *   SDL_RenderSetLogicalSize()
    *}
-function SDL_RenderSetScale(renderer: PSDL_Renderer; scaleX: cfloat; scaleY: cfloat): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderSetScale' {$ENDIF} {$ENDIF};
+  SDL_RenderSetScale : TSDL_RenderSetScale_func = Nil;
 
+type
+  TSDL_RenderGetScale_proc = procedure(renderer: PSDL_Renderer; scaleX: pcfloat; scaleY: pcfloat); cdecl;
+var
   {**
    *  Get the drawing scale for the current target.
    *
@@ -594,24 +700,31 @@ function SDL_RenderSetScale(renderer: PSDL_Renderer; scaleX: cfloat; scaleY: cfl
    *
    *   SDL_RenderSetScale()
    *}
-procedure SDL_RenderGetScale(renderer: PSDL_Renderer; scaleX: pcfloat; scaleY: pcfloat) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderGetScale' {$ENDIF} {$ENDIF};
+  SDL_RenderGetScale : TSDL_RenderGetScale_proc = Nil;
 
+type
+  TSDL_RenderWindowToLogical_proc = procedure(renderer: PSDL_Renderer; windowX, windowY: cint; logicalX, logicalY: PSingle); cdecl;
+var
 {**
  * Get logical coordinates of point in renderer when given real coordinates of
  * point in window. Logical coordinates will differ from real coordinates when
  * render is scaled and logical renderer size set.
  *}
-procedure SDL_RenderWindowToLogical(renderer: PSDL_Renderer; windowX, windowY: cint; logicalX, logicalY: PSingle); cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderWindowToLogical' {$ENDIF} {$ENDIF};
+  SDL_RenderWindowToLogical : TSDL_RenderWindowToLogical_proc = Nil;
 
+type
+  TSDL_RenderLogicalToWindow_proc = procedure(renderer: PSDL_Renderer; logicalX, logicalY: Single; windowX, windowY: Pcint); cdecl;
+var
 {**
  * Get real coordinates of point in window when given logical coordinates of
  * point in renderer. Logical coordinates will differ from real coordinate
  * when render is scaled and logical renderer size set.
  *}
-procedure SDL_RenderLogicalToWindow(renderer: PSDL_Renderer; logicalX, logicalY: Single; windowX, windowY: Pcint); cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderLogicalToWindow' {$ENDIF} {$ENDIF};
+  SDL_RenderLogicalToWindow : TSDL_RenderLogicalToWindow_proc = Nil;
 
+type
+  TSDL_SetRenderDrawColor_func = function(renderer: PSDL_Renderer; r: cuint8; g: cuint8; b: cuint8; a: cuint8): cint32; cdecl;
+var
   {**
    *  Set the color used for drawing operations (Rect, Line and Clear).
    *
@@ -624,8 +737,11 @@ procedure SDL_RenderLogicalToWindow(renderer: PSDL_Renderer; logicalX, logicalY:
    *
    *   0 on success, or -1 on error
    *}
-function SDL_SetRenderDrawColor(renderer: PSDL_Renderer; r: cuint8; g: cuint8; b: cuint8; a: cuint8): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetRenderDrawColor' {$ENDIF} {$ENDIF};
+  SDL_SetRenderDrawColor : TSDL_SetRenderDrawColor_func = Nil;
 
+type
+  TSDL_GetRenderDrawColor_func = function(renderer: PSDL_Renderer; r: pcuint8; g: pcuint8; b: pcuint8; a: pcuint8): cint32; cdecl;
+var
   {**
    *  Get the color used for drawing operations (Rect, Line and Clear).
    *
@@ -638,8 +754,11 @@ function SDL_SetRenderDrawColor(renderer: PSDL_Renderer; r: cuint8; g: cuint8; b
    *
    *   0 on success, or -1 on error
    *}
-function SDL_GetRenderDrawColor(renderer: PSDL_Renderer; r: pcuint8; g: pcuint8; b: pcuint8; a: pcuint8): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderDrawColor' {$ENDIF} {$ENDIF};
+  SDL_GetRenderDrawColor : TSDL_GetRenderDrawColor_func = Nil;
 
+type
+  TSDL_SetRenderDrawBlendMode_func = function(renderer: PSDL_Renderer; blendMode: TSDL_BlendMode): cint32; cdecl;
+var
   {**
    *  Set the blend mode used for drawing operations (Fill and Line).
    *
@@ -653,8 +772,11 @@ function SDL_GetRenderDrawColor(renderer: PSDL_Renderer; r: pcuint8; g: pcuint8;
    *
    *   SDL_GetRenderDrawBlendMode()
    *}
-function SDL_SetRenderDrawBlendMode(renderer: PSDL_Renderer; blendMode: TSDL_BlendMode): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetRenderDrawBlendMode' {$ENDIF} {$ENDIF};
+  SDL_SetRenderDrawBlendMode : TSDL_SetRenderDrawBlendMode_func = Nil;
 
+type
+  TSDL_GetRenderDrawBlendMode_func = function(renderer: PSDL_Renderer; blendMode: PSDL_BlendMode): cint32; cdecl;
+var
   {**
    *  Get the blend mode used for drawing operations.
    *
@@ -665,8 +787,11 @@ function SDL_SetRenderDrawBlendMode(renderer: PSDL_Renderer; blendMode: TSDL_Ble
    *
    *   SDL_SetRenderDrawBlendMode()
    *}
-function SDL_GetRenderDrawBlendMode(renderer: PSDL_Renderer; blendMode: PSDL_BlendMode): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRenderDrawBlendMode' {$ENDIF} {$ENDIF};
+  SDL_GetRenderDrawBlendMode : TSDL_GetRenderDrawBlendMode_func = Nil;
 
+type
+  TSDL_RenderClear_func = function(renderer: PSDL_Renderer): cint32; cdecl;
+var
   {**
    *  Clear the current rendering target with the drawing color
    *
@@ -674,8 +799,11 @@ function SDL_GetRenderDrawBlendMode(renderer: PSDL_Renderer; blendMode: PSDL_Ble
    *
    *   0 on success, or -1 on error
    *}
-function SDL_RenderClear(renderer: PSDL_Renderer): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderClear' {$ENDIF} {$ENDIF};
+  SDL_RenderClear : TSDL_RenderClear_func = Nil;
 
+type
+  TSDL_RenderDrawPoint_func = function(renderer: PSDL_Renderer; x: cint32; y: cint32): cint32; cdecl;
+var
   {**
    *  Draw a point on the current rendering target.
    *
@@ -685,7 +813,7 @@ function SDL_RenderClear(renderer: PSDL_Renderer): cint32 cdecl; external SDL_Li
    *
    *   0 on success, or -1 on error
    *}
-function SDL_RenderDrawPoint(renderer: PSDL_Renderer; x: cint32; y: cint32): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderDrawPoint' {$ENDIF} {$ENDIF};
+  SDL_RenderDrawPoint : TSDL_RenderDrawPoint_func = Nil;
 
 type
   TSDL_RenderDrawPointF_func = function(renderer: PSDL_Renderer; x, y: single): cint32 cdecl;
@@ -702,6 +830,9 @@ var
   SDL_RenderDrawPointF : TSDL_RenderDrawPointF_func = Nil;
 
 
+type
+  TSDL_RenderDrawPoints_func = function(renderer: PSDL_Renderer; points: PSDL_Point; count: cint32): cint32; cdecl;
+var
   {**
    *  Draw multiple points on the current rendering target.
    *
@@ -711,7 +842,7 @@ var
    *
    *   0 on success, or -1 on error
    *}
-function SDL_RenderDrawPoints(renderer: PSDL_Renderer; points: PSDL_Point; count: cint32): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderDrawPoints' {$ENDIF} {$ENDIF};
+  SDL_RenderDrawPoints : TSDL_RenderDrawPoints_func = Nil;
 
 type
   TSDL_RenderDrawPointsF_func = function(renderer: PSDL_Renderer; points: PSDL_FPoint; count: cint32): cint32 cdecl;
@@ -728,6 +859,9 @@ var
   SDL_RenderDrawPointsF : TSDL_RenderDrawPointsF_func = Nil;
 
 
+type
+  TSDL_RenderDrawLine_func = function(renderer: PSDL_Renderer; x1: cint32; y1: cint32; x2: cint32; y2: cint32): cint32; cdecl;
+var
   {**
    *  Draw a line on the current rendering target.
    *
@@ -739,7 +873,7 @@ var
    *
    *   0 on success, or -1 on error
    *}
-function SDL_RenderDrawLine(renderer: PSDL_Renderer; x1: cint32; y1: cint32; x2: cint32; y2: cint32): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderDrawLine' {$ENDIF} {$ENDIF};
+  SDL_RenderDrawLine : TSDL_RenderDrawLine_func = Nil;
 
 type
   TSDL_RenderDrawLineF_func = function(renderer: PSDL_Renderer; x1, y1, x2, y2: single): cint32 cdecl;
@@ -758,6 +892,9 @@ var
   SDL_RenderDrawLineF : TSDL_RenderDrawLineF_func = Nil;
 
 
+type
+  TSDL_RenderDrawLines_func = function(renderer: PSDL_Renderer; points: PSDL_Point; count: cint32): cint32; cdecl;
+var
   {**
    *  \brief Draw a series of connected lines on the current rendering target.
    *
@@ -767,7 +904,7 @@ var
    *
    *  \return 0 on success, or -1 on error
    *}
-function SDL_RenderDrawLines(renderer: PSDL_Renderer; points: PSDL_Point; count: cint32): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderDrawLines' {$ENDIF} {$ENDIF};
+  SDL_RenderDrawLines : TSDL_RenderDrawLines_func = Nil;
 
 type
   TSDL_RenderDrawLinesF_func = function(renderer: PSDL_Renderer; points: PSDL_FPoint; count: cint32): cint32 cdecl;
@@ -784,6 +921,9 @@ var
   SDL_RenderDrawLinesF : TSDL_RenderDrawLinesF_func = Nil;
 
 
+type
+  TSDL_RenderDrawRect_func = function(renderer: PSDL_Renderer; rect: PSDL_Rect): cint32; cdecl;
+var
   {**
    *  Draw a rectangle on the current rendering target.
    *
@@ -792,7 +932,7 @@ var
    *
    *   0 on success, or -1 on error
    *}
-function SDL_RenderDrawRect(renderer: PSDL_Renderer; rect: PSDL_Rect): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderDrawRect' {$ENDIF} {$ENDIF};
+  SDL_RenderDrawRect : TSDL_RenderDrawRect_func = Nil;
 
 type
   TSDL_RenderDrawRectF_func = function(renderer: PSDL_Renderer; rect: PSDL_FRect): cint32 cdecl;
@@ -808,6 +948,9 @@ var
   SDL_RenderDrawRectF : TSDL_RenderDrawRectF_func = Nil;
 
 
+type
+  TSDL_RenderDrawRects_func = function(renderer: PSDL_Renderer; rects: PSDL_Rect; count: cint32): cint32; cdecl;
+var
   {**
    *  Draw some number of rectangles on the current rendering target.
    *
@@ -817,7 +960,7 @@ var
    *
    *   0 on success, or -1 on error
    *}
-function SDL_RenderDrawRects(renderer: PSDL_Renderer; rects: PSDL_Rect; count: cint32): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderDrawRects' {$ENDIF} {$ENDIF};
+  SDL_RenderDrawRects : TSDL_RenderDrawRects_func = Nil;
 
 type
   TSDL_RenderDrawRectsF_func = function(renderer: PSDL_Renderer; rects: PSDL_FRect; count: cint32): cint32 cdecl;
@@ -834,6 +977,9 @@ var
   SDL_RenderDrawRectsF : TSDL_RenderDrawRectsF_func = Nil;
 
 
+type
+  TSDL_RenderFillRect_func = function(renderer: PSDL_Renderer; rect: PSDL_Rect): cint32; cdecl;
+var
   {**
    *  Fill a rectangle on the current rendering target with the drawing color.
    *
@@ -843,7 +989,7 @@ var
    *
    *   0 on success, or -1 on error
    *}
-function SDL_RenderFillRect(renderer: PSDL_Renderer; rect: PSDL_Rect): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderFillRect' {$ENDIF} {$ENDIF};
+  SDL_RenderFillRect : TSDL_RenderFillRect_func = Nil;
 
 type
   TSDL_RenderFillRectF_func = function(renderer: PSDL_Renderer; rect: PSDL_FRect): cint32 cdecl;
@@ -859,6 +1005,9 @@ var
   SDL_RenderFillRectF : TSDL_RenderFillRectF_func = Nil;
 
 
+type
+  TSDL_RenderFillRects_func = function(renderer: PSDL_Renderer; rects: PSDL_Rect; count: cint32): cint32; cdecl;
+var
   {**
    *  Fill some number of rectangles on the current rendering target with the drawing color.
    *
@@ -868,7 +1017,7 @@ var
    *
    *   0 on success, or -1 on error
    *}
-function SDL_RenderFillRects(renderer: PSDL_Renderer; rects: PSDL_Rect; count: cint32): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderFillRects' {$ENDIF} {$ENDIF};
+  SDL_RenderFillRects : TSDL_RenderFillRects_func = Nil;
 
 type
   TSDL_RenderFillRectsF_func = function(renderer: PSDL_Renderer; rects: PSDL_FRect; count: cint32): cint32 cdecl;
@@ -885,6 +1034,9 @@ var
   SDL_RenderFillRectsF : TSDL_RenderFillRectsF_func = Nil;
 
 
+type
+  TSDL_RenderCopy_func = function(renderer: PSDL_Renderer; texture: PSDL_Texture; srcrect: PSDL_Rect; dstrect: PSDL_Rect): cint32; cdecl;
+var
   {**
    *  Copy a portion of the texture to the current rendering target.
    *
@@ -897,7 +1049,7 @@ var
    *
    *   0 on success, or -1 on error
    *}
-function SDL_RenderCopy(renderer: PSDL_Renderer; texture: PSDL_Texture; srcrect: PSDL_Rect; dstrect: PSDL_Rect): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderCopy' {$ENDIF} {$ENDIF};
+  SDL_RenderCopy : TSDL_RenderCopy_func = Nil;
 
 type
   TSDL_RenderCopyF_func = function(renderer: PSDL_Renderer; texture: PSDL_Texture; srcrect: PSDL_Rect; dstrect: PSDL_FRect): cint32 cdecl;
@@ -915,6 +1067,9 @@ var
   SDL_RenderCopyF : TSDL_RenderCopyF_func = Nil;
 
 
+type
+  TSDL_RenderCopyEx_func = function(renderer: PSDL_Renderer; texture: PSDL_Texture; const srcrect: PSDL_Rect; dstrect: PSDL_Rect; angle: cdouble; center: PSDL_Point; flip: TSDL_RenderFlip): cint32; cdecl;
+var
   {**
    *  Copy a portion of the source texture to the current rendering target, rotating it by angle around the given center
    *
@@ -930,7 +1085,7 @@ var
    *
    *   0 on success, or -1 on error
    *}
-function SDL_RenderCopyEx(renderer: PSDL_Renderer; texture: PSDL_Texture; const srcrect: PSDL_Rect; dstrect: PSDL_Rect; angle: cdouble; center: PSDL_Point; flip: TSDL_RenderFlip): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderCopyEx' {$ENDIF} {$ENDIF};
+  SDL_RenderCopyEx : TSDL_RenderCopyEx_func = Nil;
 
 type
   TSDL_RenderCopyExF_func = function(renderer: PSDL_Renderer; texture: PSDL_Texture; const srcrect: PSDL_Rect; dstrect: PSDL_FRect; angle: cdouble; center: PSDL_FPoint; flip: TSDL_RenderFlip): cint32 cdecl;
@@ -951,35 +1106,29 @@ var
   SDL_RenderCopyExF : TSDL_RenderCopyExF_func = Nil;
 
 
+type
+  TSDL_RenderGeometry_func = function( renderer: PSDL_Renderer; texture: PSDL_Texture; Const vertices: PSDL_Vertex; num_vertices: cint; Const indices: Pcint; num_indices: cint ): cint; cdecl;
+var
 {**
  * Render a list of triangles, optionally using a texture and indices into the
  * vertex array. Color and alpha modulation is done per vertex.
  * SDL_SetTextureColorMod and SDL_SetTextureAlphaMod are ignored.
  *}
-function SDL_RenderGeometry(
-	renderer: PSDL_Renderer;
-	texture: PSDL_Texture;
-	Const vertices: PSDL_Vertex; num_vertices: cint;
-	Const indices: Pcint; num_indices: cint
-): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderGeometry' {$ENDIF} {$ENDIF};
+  SDL_RenderGeometry : TSDL_RenderGeometry_func = Nil;
 
+type
+  TSDL_RenderGeometryRaw_func = function( renderer: PSDL_Renderer; texture: PSDL_Texture; Const xy: PSingle; xy_stride: cint; Const color: PSDL_Color; color_stride: cint; Const uv: PSingle; uv_stride: cint; num_vertices: cint; Const indices: Pointer; num_indices, size_indices: cint ): cint; cdecl;
+var
 {**
  * Render a list of triangles, optionally using a texture and indices into the
  * vertex arrays. Color and alpha modulation is done per vertex.
  * SDL_SetTextureColorMod and SDL_SetTextureAlphaMod are ignored.
  *}
-function SDL_RenderGeometryRaw(
-	renderer: PSDL_Renderer;
-	texture: PSDL_Texture;
-	Const xy: PSingle; xy_stride: cint;
-	Const color: PSDL_Color; color_stride: cint;
-	Const uv: PSingle; uv_stride: cint;
-	num_vertices: cint;
-	Const indices: Pointer; num_indices, size_indices: cint
-): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderGeometryRaw' {$ENDIF} {$ENDIF};
+  SDL_RenderGeometryRaw : TSDL_RenderGeometryRaw_func = Nil;
 
+type
+  TSDL_RenderReadPixels_func = function(renderer: PSDL_Renderer; rect: PSDL_Rect; format: cuint32; pixels: Pointer; pitch: cint32): cint32; cdecl;
+var
   {**
    *  Read pixels from the current rendering target.
    *
@@ -995,29 +1144,41 @@ function SDL_RenderGeometryRaw(
    *
    *   This is a very slow operation, and should not be used frequently.
    *}
-function SDL_RenderReadPixels(renderer: PSDL_Renderer; rect: PSDL_Rect; format: cuint32; pixels: Pointer; pitch: cint32): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderReadPixels' {$ENDIF} {$ENDIF};
+  SDL_RenderReadPixels : TSDL_RenderReadPixels_func = Nil;
 
+type
+  TSDL_RenderPresent_proc = procedure(renderer: PSDL_Renderer); cdecl;
+var
   {**
    *  Update the screen with rendering performed.
    *}
-procedure SDL_RenderPresent(renderer: PSDL_Renderer) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderPresent' {$ENDIF} {$ENDIF};
+  SDL_RenderPresent : TSDL_RenderPresent_proc = Nil;
 
+type
+  TSDL_DestroyTexture_proc = procedure(texture: PSDL_Texture); cdecl;
+var
   {**
    *  Destroy the specified texture.
    *
    *   SDL_CreateTexture()
    *   SDL_CreateTextureFromSurface()
    *}
-procedure SDL_DestroyTexture(texture: PSDL_Texture) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyTexture' {$ENDIF} {$ENDIF};
+  SDL_DestroyTexture : TSDL_DestroyTexture_proc = Nil;
 
+type
+  TSDL_DestroyRenderer_proc = procedure(renderer: PSDL_Renderer); cdecl;
+var
   {**
    *  Destroy the rendering context for a window and free associated
    *  textures.
    *
    *   SDL_CreateRenderer()
    *}
-procedure SDL_DestroyRenderer(renderer: PSDL_Renderer) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_DestroyRenderer' {$ENDIF} {$ENDIF};
+  SDL_DestroyRenderer : TSDL_DestroyRenderer_proc = Nil;
 
+type
+  TSDL_RenderFlush_func = function(renderer: PSDL_Renderer): cint; cdecl;
+var
 {**
  * Force the rendering context to flush any pending commands to the underlying
  * rendering API.
@@ -1041,9 +1202,11 @@ procedure SDL_DestroyRenderer(renderer: PSDL_Renderer) cdecl; external SDL_LibNa
  * and earlier, as earlier versions did not queue rendering commands at all,
  * instead flushing them to the OS immediately.
  *}
-function SDL_RenderFlush(renderer: PSDL_Renderer): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderFlush' {$ENDIF} {$ENDIF};
+  SDL_RenderFlush : TSDL_RenderFlush_func = Nil;
 
+type
+  TSDL_GL_BindTexture_func = function(texture: PSDL_Texture; texw: pcfloat; texh: pcfloat): cint32; cdecl;
+var
   {**
    *  Bind the texture to the current OpenGL/ES/ES2 context for use with
    *  OpenGL instructions.
@@ -1054,8 +1217,11 @@ function SDL_RenderFlush(renderer: PSDL_Renderer): cint; cdecl;
    *
    *   0 on success, or -1 if the operation is not supported
    *}
-function SDL_GL_BindTexture(texture: PSDL_Texture; texw: pcfloat; texh: pcfloat): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_BindTexture' {$ENDIF} {$ENDIF};
+  SDL_GL_BindTexture : TSDL_GL_BindTexture_func = Nil;
 
+type
+  TSDL_GL_UnbindTexture_func = function(texture: PSDL_Texture): cint32; cdecl;
+var
   {**
    *  Unbind a texture from the current OpenGL/ES/ES2 context.
    *
@@ -1063,7 +1229,7 @@ function SDL_GL_BindTexture(texture: PSDL_Texture; texw: pcfloat; texh: pcfloat)
    *
    *   0 on success, or -1 if the operation is not supported
    *}
-function SDL_GL_UnbindTexture(texture: PSDL_Texture): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GL_UnbindTexture' {$ENDIF} {$ENDIF};
+  SDL_GL_UnbindTexture : TSDL_GL_UnbindTexture_func = Nil;
 
 type
   TSDL_RenderGetMetalLayer_func = function(renderer: PSDL_Renderer): Pointer; cdecl;
@@ -1095,11 +1261,13 @@ var
   SDL_RenderGetMetalCommandEncoder : TSDL_RenderGetMetalCommandEncoder_func = Nil;
 
 
+type
+  TSDL_RenderSetVSync_func = function(renderer: PSDL_Renderer; vsync: cint): cint; cdecl;
+var
 {**
  * Toggle VSync of the given renderer.
  *}
-function SDL_RenderSetVSync(renderer: PSDL_Renderer; vsync: cint): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RenderSetVSync' {$ENDIF} {$ENDIF};
+  SDL_RenderSetVSync : TSDL_RenderSetVSync_func = Nil;
 
 type
   TSDL_UpdateYUVTexture_func = function(texture: PSDL_Texture; rect: PSDL_Rect; Yplane: pcuint8; Ypitch: cint32; Uplane: pcuint8; UPitch: cint32; Vplane: pcuint8; VPitch: cint32):cint32;
@@ -1125,6 +1293,9 @@ var
    *}
   SDL_UpdateYUVTexture : TSDL_UpdateYUVTexture_func = Nil;
 
+type
+  TSDL_UpdateNVTexture_func = function( texture: PSDL_Texture; Const rect: PSDL_Rect; Const Yplane: Pcuint8; Ypitch: cint; Const UVplane: Pcuint8; UVpitch: cint ): cint; cdecl;
+var
 {**
  * Update a rectangle within a planar NV12 or NV21 texture with new pixels.
  *
@@ -1132,10 +1303,4 @@ var
  * block of NV12/21 planes in the proper order, but this function is available
  * if your pixel data is not contiguous.
  *}
-function SDL_UpdateNVTexture(
-	texture: PSDL_Texture;
-	Const rect: PSDL_Rect;
-	Const Yplane: Pcuint8; Ypitch: cint;
-	Const UVplane: Pcuint8; UVpitch: cint
-): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UpdateNVTexture' {$ENDIF} {$ENDIF};
+  SDL_UpdateNVTexture : TSDL_UpdateNVTexture_func = Nil;

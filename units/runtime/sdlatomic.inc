@@ -14,25 +14,31 @@ type
 	PSDL_SpinLock = ^TSDL_SpinLock;
 	TSDL_SpinLock = type cint;
 
+type
+  TSDL_AtomicTryLock_func = function(lock: PSDL_SpinLock): TSDL_bool; cdecl;
+var
 {**
  * Try to lock a spin lock by setting it to a non-zero value.
  *}
-function SDL_AtomicTryLock(lock: PSDL_SpinLock): TSDL_bool; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AtomicTryLock' {$ENDIF} {$ENDIF};
+  SDL_AtomicTryLock : TSDL_AtomicTryLock_func = Nil;
 
+type
+  TSDL_AtomicLock_proc = procedure(lock: PSDL_SpinLock); cdecl;
+var
 {**
  * Lock a spin lock by setting it to a non-zero value.
  *}
-procedure SDL_AtomicLock(lock: PSDL_SpinLock); cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AtomicLock' {$ENDIF} {$ENDIF};
+  SDL_AtomicLock : TSDL_AtomicLock_proc = Nil;
 
+type
+  TSDL_AtomicUnlock_proc = procedure(lock: PSDL_SpinLock); cdecl;
+var
 {**
  * Unlock a spin lock by setting it to 0.
  *
  * Always returns immediately.
  *}
-procedure SDL_AtomicUnlock(lock: PSDL_SpinLock); cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AtomicUnlock' {$ENDIF} {$ENDIF};
+  SDL_AtomicUnlock : TSDL_AtomicUnlock_proc = Nil;
 
 {**
  * The compiler barrier prevents the compiler from reordering
@@ -51,33 +57,41 @@ type
 		Value: cint
 	end;
 
+type
+  TSDL_AtomicCAS_func = function(atomic: PSDL_Atomic; oldValue, newValue: cint): TSDL_bool; cdecl;
+var
 {**
  * Set an atomic variable to a new value if it is currently an old value.
  *}
-function SDL_AtomicCAS(atomic: PSDL_Atomic; oldValue, newValue: cint): TSDL_bool; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AtomicCAS' {$ENDIF} {$ENDIF};
+  SDL_AtomicCAS : TSDL_AtomicCAS_func = Nil;
 
+type
+  TSDL_AtomicSet_func = function(atomic: PSDL_Atomic; value: cint): cint; cdecl;
+var
 {**
  * Set an atomic variable to a new value and return the old one.
  *
  * This function also acts as a full memory barrier.
  *}
-function SDL_AtomicSet(atomic: PSDL_Atomic; value: cint): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AtomicSet' {$ENDIF} {$ENDIF};
+  SDL_AtomicSet : TSDL_AtomicSet_func = Nil;
 
+type
+  TSDL_AtomicGet_func = function(atomic: PSDL_Atomic): cint; cdecl;
+var
 {**
  * Get the value of an atomic variable.
  *}
-function SDL_AtomicGet(atomic: PSDL_Atomic): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AtomicGet' {$ENDIF} {$ENDIF};
+  SDL_AtomicGet : TSDL_AtomicGet_func = Nil;
 
+type
+  TSDL_AtomicAdd_func = function(atomic: PSDL_Atomic; value: cint): cint; cdecl;
+var
 {**
  * Add to an atomic variable, and return the old value.
  *
  * This function also acts as a full memory barrier.
  *}
-function SDL_AtomicAdd(atomic: PSDL_Atomic; value: cint): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AtomicAdd' {$ENDIF} {$ENDIF};
+  SDL_AtomicAdd : TSDL_AtomicAdd_func = Nil;
 
 {**
  * Increment an atomic variable used as a reference count.
@@ -89,21 +103,27 @@ function SDL_AtomicIncRef(atomic: PSDL_Atomic): cint;
  *}
 function SDL_AtomicDecRef(atomic: PSDL_Atomic): Boolean;
 
+type
+  TSDL_AtomicCASPtr_func = function(ptr: PPointer; oldValue, newValue: Pointer): TSDL_bool; cdecl;
+var
 {**
  * Set a pointer to a new value if it is currently an old value.
  *}
-function SDL_AtomicCASPtr(ptr: PPointer; oldValue, newValue: Pointer): TSDL_bool; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AtomicCASPtr' {$ENDIF} {$ENDIF};
+  SDL_AtomicCASPtr : TSDL_AtomicCASPtr_func = Nil;
 
+type
+  TSDL_AtomicSetPtr_func = function(ptr: PPointer; value: Pointer): Pointer; cdecl;
+var
 {**
  * Set a pointer to a new value atomically, and return the old value.
  *}
-function SDL_AtomicSetPtr(ptr: PPointer; value: Pointer): Pointer; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AtomicSetPtr' {$ENDIF} {$ENDIF};
+  SDL_AtomicSetPtr : TSDL_AtomicSetPtr_func = Nil;
 
+type
+  TSDL_AtomicGetPtr_func = function(ptr: PPointer): Pointer; cdecl;
+var
 {**
  * Get the value of a pointer atomically.
  *}
-function SDL_AtomicGetPtr(ptr: PPointer): Pointer; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AtomicGetPtr' {$ENDIF} {$ENDIF};
+  SDL_AtomicGetPtr : TSDL_AtomicGetPtr_func = Nil;
 

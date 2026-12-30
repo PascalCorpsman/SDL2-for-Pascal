@@ -607,13 +607,41 @@ var
 
 
 
+type
+  TSDL_OnApplicationWillTerminate_proc = procedure(); cdecl;
+var
 { Functions used by iOS application delegates to notify SDL about state changes }
-procedure SDL_OnApplicationWillTerminate(); cdecl; external SDL_LibName;
-procedure SDL_OnApplicationDidReceiveMemoryWarning(); cdecl; external SDL_LibName;
-procedure SDL_OnApplicationWillResignActive(); cdecl; external SDL_LibName;
-procedure SDL_OnApplicationDidEnterBackground(); cdecl; external SDL_LibName;
-procedure SDL_OnApplicationWillEnterForeground(); cdecl; external SDL_LibName;
-procedure SDL_OnApplicationDidBecomeActive(); cdecl; external SDL_LibName;
+  SDL_OnApplicationWillTerminate : TSDL_OnApplicationWillTerminate_proc = Nil;
+
+type
+  TSDL_OnApplicationDidReceiveMemoryWarning_proc = procedure(); cdecl;
+var
+  SDL_OnApplicationDidReceiveMemoryWarning : TSDL_OnApplicationDidReceiveMemoryWarning_proc = Nil;
+
+type
+  TSDL_OnApplicationWillResignActive_proc = procedure(); cdecl;
+var
+  SDL_OnApplicationWillResignActive : TSDL_OnApplicationWillResignActive_proc = Nil;
+
+type
+  TSDL_OnApplicationDidEnterBackground_proc = procedure(); cdecl;
+var
+  SDL_OnApplicationDidEnterBackground : TSDL_OnApplicationDidEnterBackground_proc = Nil;
+
+type
+  TSDL_OnApplicationWillEnterForeground_proc = procedure(); cdecl;
+var
+  SDL_OnApplicationWillEnterForeground : TSDL_OnApplicationWillEnterForeground_proc = Nil;
+
+type
+  TSDL_OnApplicationDidBecomeActive_proc = procedure(); cdecl;
+var
+  SDL_OnApplicationDidBecomeActive : TSDL_OnApplicationDidBecomeActive_proc = Nil;
+
 {$IFDEF __IPHONEOS__}
-procedure SDL_OnApplicationDidChangeStatusBarOrientation(); cdecl; external SDL_LibName;
+type
+  TSDL_OnApplicationDidChangeStatusBarOrientation_proc = procedure(); cdecl;
+var
+  SDL_OnApplicationDidChangeStatusBarOrientation : TSDL_OnApplicationDidChangeStatusBarOrientation_proc = Nil;
+
 {$ENDIF}

@@ -167,7 +167,7 @@ const
   MUS_MODPLUG_UNUSED = TMix_MusicType(9);
   MUS_OPUS           = TMix_MusicType(10);
   MUS_WAVPACK        = TMix_MusicType(11);
-  MUS_GM             = TMix_MusicType(12);
+  MUS_GME            = TMix_MusicType(12);
 
 type
   {* The internal format for a music chunk interpreted via mikmod *}
@@ -332,7 +332,7 @@ type
   PMix_Music_Finished = ^TMix_Music_Finished;
   TMix_Music_Finished = procedure() cdecl;
 
-procedure Mix_HookMusicFinished(music_finished: PMix_Music_Finished) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_HookMusicFinished' {$ENDIF} {$ENDIF};
+procedure Mix_HookMusicFinished(music_finished: TMix_Music_Finished) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_HookMusicFinished' {$ENDIF} {$ENDIF};
 
   {* Get a pointer to the user data for the current music hook *}
 function Mix_GetMusicHookData: Pointer cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetMusicHookData' {$ENDIF} {$ENDIF};

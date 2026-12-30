@@ -278,8 +278,8 @@ function SDL_LoadLib(LibFilename: string): Boolean;
 //   This is NOT a native SDL function. It is part of this binding layer
 //   and complements SDL_LoadLib for runtime unloading.
 //
-// After calling this function, all dynamically loaded SDL function
-// pointers become invalid.
+// Call SDL_Quit before. After calling this function, all dynamically loaded SDL
+// function pointers are nil.
 procedure SDL_UnLoadLib();
 
 {$ENDIF}
@@ -608,10 +608,8 @@ begin
 end;
 
 
-{$IFDEF SDL_RUNTIME_LOADING}
-
-Finalization
-  SDL_UnLoadLib();
-{$ENDIF}
+{ The library is not unloaded automatically at the end of the program, because
+  threads of SDL (e.g. audio) may still be running if SDL_Quit has not been called.
+  This would crash the program. The operating system does the clean up anyway. }
 
 end.

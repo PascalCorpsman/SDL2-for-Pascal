@@ -457,17 +457,17 @@ end;
 
 function SDL_AUDIO_ISINT(x: Cardinal): Cardinal;
 begin
-  Result := not SDL_AUDIO_ISFLOAT(x);
+  Result := Ord(SDL_AUDIO_ISFLOAT(x) = 0);
 end;
 
 function SDL_AUDIO_ISLITTLEENDIAN(x: Cardinal): Cardinal;
 begin
-  Result := not SDL_AUDIO_ISBIGENDIAN(x);
+  Result := Ord(SDL_AUDIO_ISBIGENDIAN(x) = 0);
 end;
 
 function SDL_AUDIO_ISUNSIGNED(x: Cardinal): Cardinal;
 begin
-  Result := not SDL_AUDIO_ISSIGNED(x);
+  Result := Ord(SDL_AUDIO_ISSIGNED(x) = 0);
 end;
 
 //from "sdl_pixels.h"
@@ -497,9 +497,9 @@ begin
   Result := (X shr 8) and $FF;
 end;
 
-function SDL_ISPIXELFORMAT_FOURCC(format: Variant): Boolean;
+function SDL_ISPIXELFORMAT_FOURCC(format: cuint32): Boolean;
 begin
-  Result := (format and (SDL_PIXELFLAG(format) <> 1));
+  Result := (format <> 0) and (SDL_PIXELFLAG(format) <> 1);
 end;
 
 // Macros from "sdl_surface.h"
@@ -548,24 +548,24 @@ end;
 
 //from "sdl_video.h"
 
-function SDL_WINDOWPOS_UNDEFINED_DISPLAY(X: Variant): Variant;
+function SDL_WINDOWPOS_UNDEFINED_DISPLAY(X: cint): cint;
 begin
   Result := (SDL_WINDOWPOS_UNDEFINED_MASK or X);
 end;
 
-function SDL_WINDOWPOS_ISUNDEFINED(X: Variant): Variant;
+function SDL_WINDOWPOS_ISUNDEFINED(X: cint): Boolean;
 begin
-  Result := (X and $FFFF0000) = SDL_WINDOWPOS_UNDEFINED_MASK;
+  Result := (X and not $FFFF) = SDL_WINDOWPOS_UNDEFINED_MASK;
 end;
 
-function SDL_WINDOWPOS_CENTERED_DISPLAY(X: Variant): Variant;
+function SDL_WINDOWPOS_CENTERED_DISPLAY(X: cint): cint;
 begin
   Result := (SDL_WINDOWPOS_CENTERED_MASK or X);
 end;
 
-function SDL_WINDOWPOS_ISCENTERED(X: Variant): Variant;
+function SDL_WINDOWPOS_ISCENTERED(X: cint): Boolean;
 begin
-  Result := (X and $FFFF0000) = SDL_WINDOWPOS_CENTERED_MASK;
+  Result := (X and not $FFFF) = SDL_WINDOWPOS_CENTERED_MASK;
 end;
 
 //from "sdl_events.h"
@@ -576,9 +576,14 @@ begin
 end;
 
 // from "sdl_timer.h"
-function SDL_TICKS_PASSED(const A, B: cint32): Boolean;
+function SDL_TICKS_PASSED(const A, B: cuint32): Boolean;
+var
+  Diff: cuint32;
 begin
-  Result := ((B - A) <= 0);
+  { Same as the C macro ((Sint32)((B) - (A)) <= 0), but written in a way that
+    works with 32/64 bit and with enabled range or overflow checks. }
+  Diff := cuint32((Int64(B) - Int64(A)) and $FFFFFFFF);
+  Result := (Diff = 0) or (Diff >= $80000000);
 end;
 
 // from "sdl_gamecontroller.h"

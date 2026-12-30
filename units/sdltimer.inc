@@ -29,8 +29,7 @@ function SDL_GetTicks64: cuint64; cdecl;
  *  ]
  *}
 // #define SDL_TICKS_PASSED(A, B)  ((Sint32)((B) - (A)) <= 0)
-{ Type conversion unnecessary bc. types are declared in func. param. list! }
-function SDL_TICKS_PASSED(const A, B: cint32): Boolean;
+function SDL_TICKS_PASSED(const A, B: cuint32): Boolean;
 
 {**
  *  Get the current value of the high resolution counter

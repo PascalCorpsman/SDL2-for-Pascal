@@ -197,7 +197,7 @@ SDL2-for-Pascal: Is it worth translating these macros as they seem to be used
 }
 
 {* The flag is set to 1 because 0x1? is not in the printable ASCII range *}
-function SDL_ISPIXELFORMAT_FOURCC(format: Variant): Boolean;
+function SDL_ISPIXELFORMAT_FOURCC(format: cuint32): Boolean;
 
 {* Note: If you modify this list, update SDL_GetPixelFormatName() *}
 const

@@ -69,18 +69,18 @@ const
   *  Used to indicate that you don't care what the window position is.
   *}
 const SDL_WINDOWPOS_UNDEFINED_MASK = $1FFF0000;
-function SDL_WINDOWPOS_UNDEFINED_DISPLAY(X: Variant): Variant;
+function SDL_WINDOWPOS_UNDEFINED_DISPLAY(X: cint): cint;
 const SDL_WINDOWPOS_UNDEFINED = SDL_WINDOWPOS_UNDEFINED_MASK or 0;
-function SDL_WINDOWPOS_ISUNDEFINED(X: Variant): Variant;
+function SDL_WINDOWPOS_ISUNDEFINED(X: cint): Boolean;
 
 
   {**
    *  Used to indicate that the window position should be centered.
    *}
 const SDL_WINDOWPOS_CENTERED_MASK = $2FFF0000;
-function SDL_WINDOWPOS_CENTERED_DISPLAY(X: Variant): Variant;
+function SDL_WINDOWPOS_CENTERED_DISPLAY(X: cint): cint;
 const SDL_WINDOWPOS_CENTERED = SDL_WINDOWPOS_CENTERED_MASK or 0;
-function SDL_WINDOWPOS_ISCENTERED(X: Variant): Variant;
+function SDL_WINDOWPOS_ISCENTERED(X: cint): Boolean;
 
   {**
    *  Event subtype for window events

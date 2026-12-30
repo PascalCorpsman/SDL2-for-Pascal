@@ -1396,7 +1396,7 @@ procedure SDL_LockAudioDevice(dev: TSDL_AudioDeviceID); cdecl;
  * \sa SDL_UnlockAudioDevice
  *}
 procedure SDL_UnlockAudio; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Unlock' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnlockAudio' {$ENDIF} {$ENDIF};
 
 {**
  * Use this function to unlock the audio callback function for a specified

@@ -890,7 +890,7 @@ function SDL_HapticIndex(haptic: PSDL_Haptic): cint; cdecl;
  * \sa SDL_HapticOpenFromMouse
  *}
 function SDL_MouseIsHaptic: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_MouseInHaptic' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_MouseIsHaptic' {$ENDIF} {$ENDIF};
 
   {**
  * Try to open a haptic device from the current mouse.
@@ -1236,7 +1236,7 @@ function SDL_HapticPause(haptic: PSDL_Haptic): cint; cdecl;
  * \sa SDL_HapticPause
  *}
 function SDL_HapticUnpause(haptic: PSDL_Haptic): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HapticUnPause' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HapticUnpause' {$ENDIF} {$ENDIF};
 
   {**
  * Stop all the currently playing effects on a haptic device.

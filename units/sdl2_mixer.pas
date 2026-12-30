@@ -80,7 +80,7 @@ procedure MIX_VERSION(Out X: TSDL_Version);
      it should NOT be used to fill a version structure, instead you should
      use the SDL_MIXER_VERSION() macro.
    *}
-function Mix_Linked_Version: PSDL_Version cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_Linked_Version' {$ENDIF} {$ENDIF};
+function Mix_Linked_Version: PSDL_Version cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_Linked_Version' {$ENDIF} {$ENDIF};
 
 type
   PPMix_InitFlags = ^PMix_InitFlags;
@@ -104,10 +104,10 @@ const
      one or more flags from MIX_InitFlags OR'd together.
      It returns the flags successfully initialized, or 0 on failure.
    *}
-function Mix_Init(flags: TMix_InitFlags): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_Init' {$ENDIF} {$ENDIF};
+function Mix_Init(flags: TMix_InitFlags): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_Init' {$ENDIF} {$ENDIF};
 
   {* Unloads libraries loaded with Mix_Init *}
-procedure Mix_Quit() cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_Quit' {$ENDIF} {$ENDIF};
+procedure Mix_Quit() cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_Quit' {$ENDIF} {$ENDIF};
 
 
   {* The default mixer has 8 simultaneous mixing channels *}
@@ -175,49 +175,49 @@ type
   PMix_Music = type Pointer;
 
   {* Open the mixer with a certain audio format *}
-function Mix_OpenAudio(frequency: cint; format: cuint16; channels: cint; chunksize: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_OpenAudio' {$ENDIF} {$ENDIF};
+function Mix_OpenAudio(frequency: cint; format: cuint16; channels: cint; chunksize: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_OpenAudio' {$ENDIF} {$ENDIF};
 
   { * Open a specific audio device for playback. *}
 function Mix_OpenAudioDevice(frequency: cint; format: cuint16; channels: cint; chunksize: cint; device: PAnsiChar; allowed_changes: cint): cint; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_OpenAudioDevice' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_OpenAudioDevice' {$ENDIF} {$ENDIF};
 
   {* Pause (1) or resume (0) the whole audio output. *}
 procedure Mix_PauseAudio(pause_on: cint); cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_PauseAudio' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_PauseAudio' {$ENDIF} {$ENDIF};
 
   {* Dynamically change the number of channels managed by the mixer.
      If decreasing the number of channels, the upper channels are
      stopped.
      This function returns the new number of allocated channels.
    *}
-function Mix_AllocateChannels(numchans: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_AllocateChannels' {$ENDIF} {$ENDIF};
+function Mix_AllocateChannels(numchans: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_AllocateChannels' {$ENDIF} {$ENDIF};
 
   {* Find out what the actual audio device parameters are.
      This function returns 1 if the audio has been opened, 0 otherwise.
    *}
-function Mix_QuerySpec(frequency: pcint; format: pcuint16; channels: pcint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_QuerySpec' {$ENDIF} {$ENDIF};
+function Mix_QuerySpec(frequency: pcint; format: pcuint16; channels: pcint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_QuerySpec' {$ENDIF} {$ENDIF};
 
   {* Load a wave file or a music (.mod .s3m .it .xm) file *}
-function Mix_LoadWAV_RW(src: PSDL_RWops; freesrc: cint): PMix_Chunk cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_LoadWAV_RW' {$ENDIF} {$ENDIF};
-function Mix_LoadWAV(_file: PAnsiChar): PMix_Chunk cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_LoadWAV' {$ENDIF} {$ENDIF};
-function Mix_LoadMUS(_file: PAnsiChar): PMix_Music cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_LoadMUS' {$ENDIF} {$ENDIF};
+function Mix_LoadWAV_RW(src: PSDL_RWops; freesrc: cint): PMix_Chunk cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_LoadWAV_RW' {$ENDIF} {$ENDIF};
+function Mix_LoadWAV(_file: PAnsiChar): PMix_Chunk cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_LoadWAV' {$ENDIF} {$ENDIF};
+function Mix_LoadMUS(_file: PAnsiChar): PMix_Music cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_LoadMUS' {$ENDIF} {$ENDIF};
 
   {* Load a music file from an SDL_RWop object (Ogg and MikMod specific currently)
      Matt Campbell (matt@campbellhome.dhs.org) April 2000 *}
-function Mix_LoadMUS_RW(src: PSDL_RWops; freesrc: cint): PMix_Music cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_LoadMUS_RW' {$ENDIF} {$ENDIF};
+function Mix_LoadMUS_RW(src: PSDL_RWops; freesrc: cint): PMix_Music cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_LoadMUS_RW' {$ENDIF} {$ENDIF};
 
   {* Load a music file from an SDL_RWop object assuming a specific format *}
-function Mix_LoadMUSType_RW(src: PSDL_RWops; _type: TMix_MusicType; freesrc: cint): PMix_Music cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_LoadMUSType_RW' {$ENDIF} {$ENDIF};
+function Mix_LoadMUSType_RW(src: PSDL_RWops; _type: TMix_MusicType; freesrc: cint): PMix_Music cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_LoadMUSType_RW' {$ENDIF} {$ENDIF};
 
   {* Load a wave file of the mixer format from a memory buffer *}
-function Mix_QuickLoad_WAV(mem: pcuint8): PMix_Chunk cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_QuickLoad_WAV' {$ENDIF} {$ENDIF};
+function Mix_QuickLoad_WAV(mem: pcuint8): PMix_Chunk cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_QuickLoad_WAV' {$ENDIF} {$ENDIF};
 
   {* Load raw audio data of the mixer format from a memory buffer *}
-function Mix_QuickLoad_RAW(mem: pcuint8; len: cuint32): PMix_Chunk cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_QuickLoad_RAW' {$ENDIF} {$ENDIF};
+function Mix_QuickLoad_RAW(mem: pcuint8; len: cuint32): PMix_Chunk cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_QuickLoad_RAW' {$ENDIF} {$ENDIF};
 
   {* Free an audio chunk previously loaded *}
-procedure Mix_FreeChunk(chunk: PMix_Chunk) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_FreeChunk' {$ENDIF} {$ENDIF};
-procedure Mix_FreeMusic(music: PMix_Music) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_FreeMusic' {$ENDIF} {$ENDIF};
+procedure Mix_FreeChunk(chunk: PMix_Chunk) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_FreeChunk' {$ENDIF} {$ENDIF};
+procedure Mix_FreeMusic(music: PMix_Music) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_FreeMusic' {$ENDIF} {$ENDIF};
 
   {* Get a list of chunk/music decoders that this build of SDL_mixer provides.
      This list can change between builds AND runs of the program, if external
@@ -239,22 +239,22 @@ procedure Mix_FreeMusic(music: PMix_Music) cdecl; external MIX_LibName {$IFDEF D
      The pointers remain valid until you call Mix_CloseAudio().
   *}
 function Mix_GetNumChunkDecoders: cint cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetNumChunkDecoders' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetNumChunkDecoders' {$ENDIF} {$ENDIF};
 function Mix_GetChunkDecoder(index: cint): PAnsiChar cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetChunkDecoder' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetChunkDecoder' {$ENDIF} {$ENDIF};
 function Mix_HasChunkDecoder(const name: PAnsiChar): TSDL_Bool cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_HasChunkDecoder' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_HasChunkDecoder' {$ENDIF} {$ENDIF};
 function Mix_GetNumMusicDecoders: cint cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetNumMusicDecoders' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetNumMusicDecoders' {$ENDIF} {$ENDIF};
 function Mix_GetMusicDecoder(index: cint): PAnsiChar cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetMusicDecoder' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetMusicDecoder' {$ENDIF} {$ENDIF};
 function Mix_HasMusicDecoder(const name: PAnsiChar): TSDL_Bool cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_HasMusicDecoder' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_HasMusicDecoder' {$ENDIF} {$ENDIF};
 
   {* Find out the music format of a mixer music, or the currently playing
      music, if 'music' is NULL.
   *}
-function Mix_GetMusicType(music: PMix_Music): TMix_MusicType cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetMusicType' {$ENDIF} {$ENDIF};
+function Mix_GetMusicType(music: PMix_Music): TMix_MusicType cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetMusicType' {$ENDIF} {$ENDIF};
 
   {* Get the title for a music object, or its filename.
      This returns format-specific metadata. Not all formats support this!
@@ -266,7 +266,7 @@ function Mix_GetMusicType(music: PMix_Music): TMix_MusicType cdecl; external MIX
      This function never returns NIL! If no data is available, it will return an empty string.
   *}
 function Mix_GetMusicTitle(music: PMix_Music): PAnsiChar; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetMusicTitle' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetMusicTitle' {$ENDIF} {$ENDIF};
 
   {* Get the title for a music object.
      This returns format-specific metadata. Not all formats support this!
@@ -276,7 +276,7 @@ function Mix_GetMusicTitle(music: PMix_Music): PAnsiChar; cdecl;
      This function never returns NIL! If no data is available, it will return an empty string.
   *}
 function Mix_GetMusicTitleTag(music: PMix_Music): PAnsiChar; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetMusicTitleTag' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetMusicTitleTag' {$ENDIF} {$ENDIF};
 
   {* Get the artist name for a music object.
      This returns format-specific metadata. Not all formats support this!
@@ -286,7 +286,7 @@ function Mix_GetMusicTitleTag(music: PMix_Music): PAnsiChar; cdecl;
      This function never returns NIL! If no data is available, it will return an empty string.
   *}
 function Mix_GetMusicArtistTag(music: PMix_Music): PAnsiChar; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetMusicArtistTag' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetMusicArtistTag' {$ENDIF} {$ENDIF};
 
   {* Get the album name for a music object.
      This returns format-specific metadata. Not all formats support this!
@@ -296,7 +296,7 @@ function Mix_GetMusicArtistTag(music: PMix_Music): PAnsiChar; cdecl;
      This function never returns NIL! If no data is available, it will return an empty string.
   *}
 function Mix_GetMusicAlbumTag(music: PMix_Music): PAnsiChar; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetMusicAlbumTag' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetMusicAlbumTag' {$ENDIF} {$ENDIF};
 
   {* Get the copyright text for a music object.
      This returns format-specific metadata. Not all formats support this!
@@ -306,7 +306,7 @@ function Mix_GetMusicAlbumTag(music: PMix_Music): PAnsiChar; cdecl;
      This function never returns NIL! If no data is available, it will return an empty string.
   *}
 function Mix_GetMusicCopyrightTag(music: PMix_Music): PAnsiChar; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetMusicCopyrightTag' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetMusicCopyrightTag' {$ENDIF} {$ENDIF};
 
   {* Set a function that is called after all mixing is performed.
      This can be used to provide real-time visual display of the audio stream
@@ -317,12 +317,12 @@ type
   PMix_Func = ^TMix_Func;
   TMix_Func = procedure(udata: Pointer; stream: pcuint8; len: cint) cdecl;
 
-procedure Mix_SetPostMix(func: TMix_Func; arg: Pointer) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_SetPostMix' {$ENDIF} {$ENDIF};
+procedure Mix_SetPostMix(func: TMix_Func; arg: Pointer) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_SetPostMix' {$ENDIF} {$ENDIF};
 
   {* Add your own music player or additional mixer function.
      If 'mix_func' is NULL, the default music player is re-enabled.
    *}
-procedure Mix_HookMusic(func: TMix_Func; arg: Pointer) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_HookMusic' {$ENDIF} {$ENDIF};
+procedure Mix_HookMusic(func: TMix_Func; arg: Pointer) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_HookMusic' {$ENDIF} {$ENDIF};
 
   {* Add your own callback when the music has finished playing
    *  or when it is stopped from a call to Mix_HaltMusic.
@@ -332,10 +332,10 @@ type
   PMix_Music_Finished = ^TMix_Music_Finished;
   TMix_Music_Finished = procedure() cdecl;
 
-procedure Mix_HookMusicFinished(music_finished: PMix_Music_Finished) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_HookMusicFinished' {$ENDIF} {$ENDIF};
+procedure Mix_HookMusicFinished(music_finished: PMix_Music_Finished) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_HookMusicFinished' {$ENDIF} {$ENDIF};
 
   {* Get a pointer to the user data for the current music hook *}
-function Mix_GetMusicHookData: Pointer cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetMusicHookData' {$ENDIF} {$ENDIF};
+function Mix_GetMusicHookData: Pointer cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetMusicHookData' {$ENDIF} {$ENDIF};
 
   {*
    * Add your own callback when a channel has finished playing. NULL
@@ -350,7 +350,7 @@ type
   PMix_Channel_Finished = ^TMix_Channel_Finished;
   TMix_Channel_Finished = procedure(channel: cint) cdecl;
 
-procedure Mix_ChannelFinished(channel_finished: TMix_Channel_Finished) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_ChannelFinished' {$ENDIF} {$ENDIF};
+procedure Mix_ChannelFinished(channel_finished: TMix_Channel_Finished) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_ChannelFinished' {$ENDIF} {$ENDIF};
 
   {* Special Effects API by ryan c. gordon. (icculus@icculus.org) *}
 const
@@ -438,7 +438,7 @@ type
    * returns zero if error (no such channel), nonzero if added.
    *  Error messages can be retrieved from Mix_GetError().
    *}
-function Mix_RegisterEffect(chan: cint; f: TMix_EffectFunc_t; d: TMix_EffectDone_t; arg: Pointer): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_RegisterEffect' {$ENDIF} {$ENDIF};
+function Mix_RegisterEffect(chan: cint; f: TMix_EffectFunc_t; d: TMix_EffectDone_t; arg: Pointer): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_RegisterEffect' {$ENDIF} {$ENDIF};
 
   {* You may not need to call this explicitly, unless you need to stop an
    *  effect from processing in the middle of a chunk's playback.
@@ -448,7 +448,7 @@ function Mix_RegisterEffect(chan: cint; f: TMix_EffectFunc_t; d: TMix_EffectDone
    * returns zero if error (no such channel or effect), nonzero if removed.
    *  Error messages can be retrieved from Mix_GetError().
    *}
-function Mix_UnregisterEffect(channel: cint; f: TMix_EffectFunc_t): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_UnregisterEffect' {$ENDIF} {$ENDIF};
+function Mix_UnregisterEffect(channel: cint; f: TMix_EffectFunc_t): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_UnregisterEffect' {$ENDIF} {$ENDIF};
 
   {* You may not need to call this explicitly, unless you need to stop all
    *  effects from processing in the middle of a chunk's playback. Note that
@@ -461,7 +461,7 @@ function Mix_UnregisterEffect(channel: cint; f: TMix_EffectFunc_t): cint cdecl; 
    * returns zero if error (no such channel), nonzero if all effects removed.
    *  Error messages can be retrieved from Mix_GetError().
    *}
-function Mix_UnregisterAllEffects(channel: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_UnregisterEffects' {$ENDIF} {$ENDIF};
+function Mix_UnregisterAllEffects(channel: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_UnregisterAllEffects' {$ENDIF} {$ENDIF};
 
 const
   MIX_EFFECTSMAXSPEED = 'MIX_EFFECTSMAXSPEED';
@@ -500,7 +500,7 @@ const
    *  mode is a no-op, but this call will return successful in that case.
    *  Error messages can be retrieved from Mix_GetError().
    *}
-function Mix_SetPanning(channel: cint; left: cuint8; right: cuint8): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_SetPanning' {$ENDIF} {$ENDIF};
+function Mix_SetPanning(channel: cint; left: cuint8; right: cuint8): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_SetPanning' {$ENDIF} {$ENDIF};
 
   {* Set the position of a channel. (angle) is an integer from 0 to 360, that
    *  specifies the location of the sound in relation to the listener. (angle)
@@ -539,7 +539,7 @@ function Mix_SetPanning(channel: cint; left: cuint8; right: cuint8): cint cdecl;
    *  nonzero if position effect is enabled.
    *  Error messages can be retrieved from Mix_GetError().
    *}
-function Mix_SetPosition(channel: cint; angle: cint16; distance: cuint8): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_SetPosition' {$ENDIF} {$ENDIF};
+function Mix_SetPosition(channel: cint; angle: cint16; distance: cuint8): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_SetPosition' {$ENDIF} {$ENDIF};
 
   {* Set the "distance" of a channel. (distance) is an integer from 0 to 255
    *  that specifies the location of the sound in relation to the listener.
@@ -568,7 +568,7 @@ function Mix_SetPosition(channel: cint; angle: cint16; distance: cuint8): cint c
    *  nonzero if position effect is enabled.
    *  Error messages can be retrieved from Mix_GetError().
    *}
-function Mix_SetDistance(channel: cint; distance: cuint8): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_SetDistance' {$ENDIF} {$ENDIF};
+function Mix_SetDistance(channel: cint; distance: cuint8): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_SetDistance' {$ENDIF} {$ENDIF};
 
 {*
  * !!! FIXME : Haven't implemented, since the effect goes past the
@@ -614,7 +614,7 @@ function Mix_SetDistance(channel: cint; distance: cuint8): cint cdecl; external 
    *  mode is a no-op, but this call will return successful in that case.
    *  Error messages can be retrieved from Mix_GetError().
    *}
-function Mix_SetReverseStereo(channel: cint; flip: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_SetReverseStereo' {$ENDIF} {$ENDIF};
+function Mix_SetReverseStereo(channel: cint; flip: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_SetReverseStereo' {$ENDIF} {$ENDIF};
 
   {* end of effects API. --ryan. *}
 
@@ -622,7 +622,7 @@ function Mix_SetReverseStereo(channel: cint; flip: cint): cint cdecl; external M
      them dynamically to the next sample if requested with a -1 value below.
      Returns the number of reserved channels.
    *}
-function Mix_ReserveChannels(num: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_ReverseChannels' {$ENDIF} {$ENDIF};
+function Mix_ReserveChannels(num: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_ReserveChannels' {$ENDIF} {$ENDIF};
 
   {* Channel grouping functions *}
 
@@ -632,21 +632,21 @@ function Mix_ReserveChannels(num: cint): cint cdecl; external MIX_LibName {$IFDE
      represent the group of all the channels).
      Returns true if everything was OK.
    *}
-function Mix_GroupChannel(which: cint; tag: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GroupChannel' {$ENDIF} {$ENDIF};
+function Mix_GroupChannel(which: cint; tag: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GroupChannel' {$ENDIF} {$ENDIF};
   {* Assign several consecutive channels to a group *}
-function Mix_GroupChannels(from: cint; _to: cint; tag: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GroupChannels' {$ENDIF} {$ENDIF};
+function Mix_GroupChannels(from: cint; _to: cint; tag: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GroupChannels' {$ENDIF} {$ENDIF};
   {* Finds the first available channel in a group of channels,
      returning -1 if none are available.
    *}
-function Mix_GroupAvailable(tag: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GroupAvailable' {$ENDIF} {$ENDIF};
+function Mix_GroupAvailable(tag: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GroupAvailable' {$ENDIF} {$ENDIF};
   {* Returns the number of channels in a group. This is also a subtle
      way to get the total number of channels when 'tag' is -1
    *}
-function Mix_GroupCount(tag: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GroupCount' {$ENDIF} {$ENDIF};
+function Mix_GroupCount(tag: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GroupCount' {$ENDIF} {$ENDIF};
   {* Finds the "oldest" sample playing in a group of channels *}
-function Mix_GroupOldest(tag: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GroupOldest' {$ENDIF} {$ENDIF};
+function Mix_GroupOldest(tag: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GroupOldest' {$ENDIF} {$ENDIF};
   {* Finds the "most recent" (i.e. last) sample playing in a group of channels *}
-function Mix_GroupNewer(tag: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GroupNewer' {$ENDIF} {$ENDIF};
+function Mix_GroupNewer(tag: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GroupNewer' {$ENDIF} {$ENDIF};
 
   {* Play an audio chunk on a specific channel.
      If the specified channel is -1, play on the first free channel.
@@ -655,30 +655,30 @@ function Mix_GroupNewer(tag: cint): cint cdecl; external MIX_LibName {$IFDEF DEL
      Returns which channel was used to play the sound.
   *}
 function Mix_PlayChannel(channel: cint; chunk: PMix_Chunk; loops: cint): cint; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_PlayChannel' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_PlayChannel' {$ENDIF} {$ENDIF};
   {* The same as above, but the sound is played at most 'ticks' milliseconds *}
-function Mix_PlayChannelTimed(channel: cint; chunk: PMix_Chunk; loops: cint; ticks: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_PlayChannelTimed' {$ENDIF} {$ENDIF};
-function Mix_PlayMusic(music: PMix_Music; loops: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_PlayMusic' {$ENDIF} {$ENDIF};
+function Mix_PlayChannelTimed(channel: cint; chunk: PMix_Chunk; loops: cint; ticks: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_PlayChannelTimed' {$ENDIF} {$ENDIF};
+function Mix_PlayMusic(music: PMix_Music; loops: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_PlayMusic' {$ENDIF} {$ENDIF};
 
   {* Fade in music or a channel over "ms" milliseconds, same semantics as the "Play" functions *}
-function Mix_FadeInMusic(music: PMix_Music; loops: cint; ms: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_FadeInMusic' {$ENDIF} {$ENDIF};
-function Mix_FadeInMusicPos(music: PMix_Music; loops: cint; ms: cint; position: cdouble): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_FadeInMusicPos' {$ENDIF} {$ENDIF};
+function Mix_FadeInMusic(music: PMix_Music; loops: cint; ms: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_FadeInMusic' {$ENDIF} {$ENDIF};
+function Mix_FadeInMusicPos(music: PMix_Music; loops: cint; ms: cint; position: cdouble): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_FadeInMusicPos' {$ENDIF} {$ENDIF};
 function Mix_FadeInChannel(channel: cint; chunk: PMix_Chunk; loops: cint; ms: cint): cint; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_FadeInChannel' {$ENDIF} {$ENDIF};
-function Mix_FadeInChannelTimed(channel: cint; chunk: PMix_Chunk; loops: cint; ms: cint; ticks: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_FadeInChannelTimed' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_FadeInChannel' {$ENDIF} {$ENDIF};
+function Mix_FadeInChannelTimed(channel: cint; chunk: PMix_Chunk; loops: cint; ms: cint; ticks: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_FadeInChannelTimed' {$ENDIF} {$ENDIF};
 
   {* Set the volume in the range of 0-128 of a specific channel or chunk.
      If the specified channel is -1, set volume for all channels.
      Returns the original volume.
      If the specified volume is -1, just return the current volume.
   *}
-function Mix_Volume(channel: cint; volume: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_Volume' {$ENDIF} {$ENDIF};
-function Mix_VolumeChunk(chunk: PMix_Chunk; volume: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_VolumeChunk' {$ENDIF} {$ENDIF};
-function Mix_VolumeMusic(volume: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_VolumeMusic' {$ENDIF} {$ENDIF};
+function Mix_Volume(channel: cint; volume: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_Volume' {$ENDIF} {$ENDIF};
+function Mix_VolumeChunk(chunk: PMix_Chunk; volume: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_VolumeChunk' {$ENDIF} {$ENDIF};
+function Mix_VolumeMusic(volume: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_VolumeMusic' {$ENDIF} {$ENDIF};
 
   {* Query the current volume for a music object. *}
 function Mix_GetMusicVolume(music: PMix_Music): cint; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetMusicVolume' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetMusicVolume' {$ENDIF} {$ENDIF};
 
   {* Set the master volume for all channels.
 
@@ -691,53 +691,53 @@ function Mix_GetMusicVolume(music: PMix_Music): cint; cdecl;
      If the specified volume is -1, this returns the current volume.
   *}
 function Mix_MasterVolume(volume: cint): cint; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_MasterVolume' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_MasterVolume' {$ENDIF} {$ENDIF};
 
   {* Halt playing of a particular channel *}
-function Mix_HaltChannel(channel: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_HaltChannel' {$ENDIF} {$ENDIF};
-function Mix_HaltGroup(tag: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_HaltGroup' {$ENDIF} {$ENDIF};
-function Mix_HaltMusic: cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_HaltMusic' {$ENDIF} {$ENDIF};
+function Mix_HaltChannel(channel: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_HaltChannel' {$ENDIF} {$ENDIF};
+function Mix_HaltGroup(tag: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_HaltGroup' {$ENDIF} {$ENDIF};
+function Mix_HaltMusic: cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_HaltMusic' {$ENDIF} {$ENDIF};
 
   {* Change the expiration delay for a particular channel.
      The sample will stop playing after the 'ticks' milliseconds have elapsed,
      or remove the expiration if 'ticks' is -1
   *}
-function Mix_ExpireChannel(channel: cint; ticks: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_ExpireChannel' {$ENDIF} {$ENDIF};
+function Mix_ExpireChannel(channel: cint; ticks: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_ExpireChannel' {$ENDIF} {$ENDIF};
 
   {* Halt a channel, fading it out progressively till it's silent
      The ms parameter indicates the number of milliseconds the fading
      will take.
    *}
-function Mix_FadeOutChannel(which: cint; ms: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_FadeOutChannel' {$ENDIF} {$ENDIF};
-function Mix_FadeOutGroup(tag: cint; ms: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_FadeOutGroup' {$ENDIF} {$ENDIF};
-function Mix_FadeOutMusic(ms: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_FadeOutMusic' {$ENDIF} {$ENDIF};
+function Mix_FadeOutChannel(which: cint; ms: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_FadeOutChannel' {$ENDIF} {$ENDIF};
+function Mix_FadeOutGroup(tag: cint; ms: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_FadeOutGroup' {$ENDIF} {$ENDIF};
+function Mix_FadeOutMusic(ms: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_FadeOutMusic' {$ENDIF} {$ENDIF};
 
   {* Query the fading status of a channel *}
-function Mix_FadingMusic: TMix_Fading cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_FadingMusic' {$ENDIF} {$ENDIF};
-function Mix_FadingChannel(which: cint): TMix_Fading cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_FadingChannel' {$ENDIF} {$ENDIF};
+function Mix_FadingMusic: TMix_Fading cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_FadingMusic' {$ENDIF} {$ENDIF};
+function Mix_FadingChannel(which: cint): TMix_Fading cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_FadingChannel' {$ENDIF} {$ENDIF};
 
   {* Pause/Resume a particular channel *}
-procedure Mix_Pause(channel: cint) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_Pause' {$ENDIF} {$ENDIF};
-procedure Mix_Resume(channel: cint) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_Resume' {$ENDIF} {$ENDIF};
-function Mix_Paused(channel: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_Paused' {$ENDIF} {$ENDIF};
+procedure Mix_Pause(channel: cint) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_Pause' {$ENDIF} {$ENDIF};
+procedure Mix_Resume(channel: cint) cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_Resume' {$ENDIF} {$ENDIF};
+function Mix_Paused(channel: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_Paused' {$ENDIF} {$ENDIF};
 
   {* Pause/Resume the music stream *}
-procedure Mix_PauseMusic cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_PauseMusic' {$ENDIF} {$ENDIF};
-procedure Mix_ResumeMusic cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_ResumeMusic' {$ENDIF} {$ENDIF};
-procedure Mix_RewindMusic cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_RewindMusic' {$ENDIF} {$ENDIF};
-function Mix_PausedMusic: cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_PausedMusic' {$ENDIF} {$ENDIF};
+procedure Mix_PauseMusic cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_PauseMusic' {$ENDIF} {$ENDIF};
+procedure Mix_ResumeMusic cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_ResumeMusic' {$ENDIF} {$ENDIF};
+procedure Mix_RewindMusic cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_RewindMusic' {$ENDIF} {$ENDIF};
+function Mix_PausedMusic: cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_PausedMusic' {$ENDIF} {$ENDIF};
 
   {* Jump to a given order in MOD music. *}
 function Mix_ModMusicJumpToOrder(order: cint): cint; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_ModMusicJumpToOrder' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_ModMusicJumpToOrder' {$ENDIF} {$ENDIF};
 
   {* Set a track in a GME music object. *}
 function Mix_StartTrack(music: PMix_Music; track: cint): cint; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_StartTrack' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_StartTrack' {$ENDIF} {$ENDIF};
 
   {* Get number of tracks in a GME music object. *}
 function Mix_GetNumTracks(music: PMix_Music): cint; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetNumTracks' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetNumTracks' {$ENDIF} {$ENDIF};
 
   {* Set the current position in the music stream.
      This returns 0 if successful, or -1 if it failed or isn't implemented.
@@ -745,71 +745,71 @@ function Mix_GetNumTracks(music: PMix_Music): cint; cdecl;
      order number) and for OGG, FLAC, MP3_MAD, MP3_MPG and MODPLUG music
      (set position in seconds), at the moment.
   *}
-function Mix_SetMusicPosition(position: cdouble): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_SetMusicPosition' {$ENDIF} {$ENDIF};
+function Mix_SetMusicPosition(position: cdouble): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_SetMusicPosition' {$ENDIF} {$ENDIF};
 
   {* Get the current position of a music stream, in seconds.
      Returns -1.0 if this feature is not supported for some codec.
   *}
 function Mix_GetMusicPosition(music: PMix_Music): cdouble; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetMusicPosition' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetMusicPosition' {$ENDIF} {$ENDIF};
 
   {* Get a music object's duration, in seconds.
      If NIL is passed, returns duration of currently playing music.
      Returns -1.0 on error.
   *}
 function Mix_MusicDuration(music: PMix_Music): cdouble; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_MusicDuration' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_MusicDuration' {$ENDIF} {$ENDIF};
 
   {* Get the loop start time position of a music stream, in seconds.
      Returns -1.0 if this feature is not used by this music
      or unsupported by the codec.
   *}
 function Mix_GetMusicLoopStartTime(music: PMix_Music): cdouble; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetMusicLoopStartTime' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetMusicLoopStartTime' {$ENDIF} {$ENDIF};
 
   {* Get the loop end time position of a music stream, in seconds.
      Returns -1.0 if this feature is not used by this music
      or unsupported by the codec.
   *}
 function Mix_GetMusicLoopEndTime(music: PMix_Music): cdouble; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetMusicLoopEndTime' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetMusicLoopEndTime' {$ENDIF} {$ENDIF};
 
   {* Get the loop time length of a music stream, in seconds.
      Returns -1.0 if this feature is not used by this music
      or unsupported by the codec.
   *}
 function Mix_GetMusicLoopLengthTime(music: PMix_Music): cdouble; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetMusicLoopLengthTime' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetMusicLoopLengthTime' {$ENDIF} {$ENDIF};
 
   {* Check the status of a specific channel.
      If the specified channel is -1, check all channels.
   *}
-function Mix_Playing(channel: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_Playing' {$ENDIF} {$ENDIF};
-function Mix_PlayingMusic: cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_PlayingMusic' {$ENDIF} {$ENDIF};
+function Mix_Playing(channel: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_Playing' {$ENDIF} {$ENDIF};
+function Mix_PlayingMusic: cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_PlayingMusic' {$ENDIF} {$ENDIF};
 
   {* Stop music and set external music playback command *}
-function Mix_SetMusicCMD(command: PAnsiChar): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_SetMusicCMD' {$ENDIF} {$ENDIF};
+function Mix_SetMusicCMD(command: PAnsiChar): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_SetMusicCMD' {$ENDIF} {$ENDIF};
 
   {* Synchro value is set by MikMod from modules while playing *}
-function Mix_SetSynchroValue(value: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_SetSynchroValue' {$ENDIF} {$ENDIF};
-function Mix_GetSynchroValue: cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetSynchroValue' {$ENDIF} {$ENDIF};
+function Mix_SetSynchroValue(value: cint): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_SetSynchroValue' {$ENDIF} {$ENDIF};
+function Mix_GetSynchroValue: cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetSynchroValue' {$ENDIF} {$ENDIF};
 
   {* Set/Get/Iterate SoundFonts paths to use by supported MIDI backends *}
-function Mix_SetSoundFonts(paths: PAnsiChar): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_SetSoundFonts' {$ENDIF} {$ENDIF};
-function Mix_GetSoundFonts: PAnsiChar cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetSoundFonts' {$ENDIF} {$ENDIF};
+function Mix_SetSoundFonts(paths: PAnsiChar): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_SetSoundFonts' {$ENDIF} {$ENDIF};
+function Mix_GetSoundFonts: PAnsiChar cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetSoundFonts' {$ENDIF} {$ENDIF};
 
 type
   PPMix_SoundFunc = ^PMix_SoundFunc;
   PMix_SoundFunc = ^TMix_SoundFunc;
   TMix_SoundFunc = function(c: PAnsiChar; p: Pointer): cint cdecl;
 
-function Mix_EachSoundFont(func: TMix_SoundFunc; data: Pointer): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_EachSoundFont' {$ENDIF} {$ENDIF};
+function Mix_EachSoundFont(func: TMix_SoundFunc; data: Pointer): cint cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_EachSoundFont' {$ENDIF} {$ENDIF};
 
   {* Set full path of the Timidity config file.
      This is only useful if SDL_Mixer is using Timidity to play MIDI files.
   *}
 function Mix_SetTimidityCfg(path: PAnsiChar): cint; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_SetTimidityCfg' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_SetTimidityCfg' {$ENDIF} {$ENDIF};
 
   {* Get full path of previously specified Timidity config file.
      If a path has never been specified, this returns NIL.
@@ -818,15 +818,15 @@ function Mix_SetTimidityCfg(path: PAnsiChar): cint; cdecl;
      it must not be modified nor freed by the caller.
   *}
 function Mix_GetTimidityCfg(): PAnsiChar; cdecl;
-  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetTimidityCfg' {$ENDIF} {$ENDIF};
+  external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetTimidityCfg' {$ENDIF} {$ENDIF};
 
   {* Get the Mix_Chunk currently associated with a mixer channel
       Returns NULL if it's an invalid channel, or there's no chunk associated.
   *}
-function Mix_GetChunk(channel: cint): PMix_Chunk cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_GetChunk' {$ENDIF} {$ENDIF};
+function Mix_GetChunk(channel: cint): PMix_Chunk cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_GetChunk' {$ENDIF} {$ENDIF};
 
   {* Close the mixer, halting all playing audio *}
-procedure Mix_CloseAudio cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_MIX_CloseAudio' {$ENDIF} {$ENDIF};
+procedure Mix_CloseAudio cdecl; external MIX_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_Mix_CloseAudio' {$ENDIF} {$ENDIF};
 
 {* We'll use SDL for reporting errors *}
 function Mix_SetError(const fmt: PAnsiChar; args: array of const): cint; cdecl;

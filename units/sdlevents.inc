@@ -765,7 +765,7 @@ type
    *  was full or there was some other error.
    *}
 
-  function SDL_PushEvent(event: PSDL_Event): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PumpEvents' {$ENDIF} {$ENDIF};
+  function SDL_PushEvent(event: PSDL_Event): cint32 cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_PushEvent' {$ENDIF} {$ENDIF};
 
 type
   PPSDL_EventFilter = ^PSDL_EventFilter;

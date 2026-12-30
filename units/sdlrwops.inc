@@ -172,7 +172,7 @@ function SDL_RWsize(context: PSDL_RWops): cint64; cdecl;
  *  \return the final offset in the data stream, or -1 on error.
  *}
 function SDL_RWseek(context: PSDL_RWops; offset: cint64; whence: cint): cint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_RWseek' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RWseek' {$ENDIF} {$ENDIF};
 
 {**
  *  Return the current offset in the data stream, or -1 on error.

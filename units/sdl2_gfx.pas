@@ -314,7 +314,7 @@ Function polygonColor(renderer: PSDL_Renderer; Const vx, vy: pcint16; n: cint32;
    external GFX_LibName {$IFDEF DELMAC} name '_polygonColor' {$ENDIF};
    
 Function polygonRGBA(renderer: PSDL_Renderer; Const vx, vy: pcint16; n: cint32; r, g, b, a: cuint8):cint32; cdecl;
-   external GFX_LibName {$IFDEF DELMAC} name '_polugonRGBA' {$ENDIF};
+   external GFX_LibName {$IFDEF DELMAC} name '_polygonRGBA' {$ENDIF};
 
 { AA-Polygon }
 

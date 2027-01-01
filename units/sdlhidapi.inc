@@ -53,9 +53,9 @@ type
 		(** Platform-specific device path *)
 		path: PAnsiChar;
 		(** Device Vendor ID *)
-		vendor_id: pcushort;
+		vendor_id: cushort;
 		(** Device Product ID *)
-		product_id: pcushort;
+		product_id: cushort;
 		(** Serial Number *)
 		serial_number: pcwchar_t;
 		(** Device Release Number in binary-coded decimal, also known as Device Version Number *)

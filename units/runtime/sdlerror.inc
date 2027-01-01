@@ -19,6 +19,9 @@ var
   SDL_SetError : TSDL_SetError_func = Nil;
 
 
+type
+  TSDL_GetError_func = function(): PAnsiChar; cdecl;
+var
 {**
  *  \brief Get the last error message that was set
  *
@@ -30,8 +33,7 @@ var
  *
  *  \return a pointer to the last error message that was set
  *}
-function SDL_GetError: PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetError' {$ENDIF} {$ENDIF};
+  SDL_GetError : TSDL_GetError_func = Nil;
 
 type
   TSDL_GetErrorMsg_func = function(const errstr: PAnsiChar; maxlen: cint): PAnsiChar; cdecl;
@@ -51,10 +53,13 @@ var
   SDL_GetErrorMsg : TSDL_GetErrorMsg_func = Nil;
 
 
+type
+  TSDL_ClearError_proc = procedure(); cdecl;
+var
 {**
  *  \brief Clear the error message for the current thread
  *}
-procedure SDL_ClearError cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_ClearError' {$ENDIF} {$ENDIF};
+  SDL_ClearError : TSDL_ClearError_proc = Nil;
 
 {*Internal error functions*}
 {**

@@ -69,18 +69,18 @@ const
   *  Used to indicate that you don't care what the window position is.
   *}
 const SDL_WINDOWPOS_UNDEFINED_MASK = $1FFF0000;
-function SDL_WINDOWPOS_UNDEFINED_DISPLAY(X: Variant): Variant;
+function SDL_WINDOWPOS_UNDEFINED_DISPLAY(X: cint): cint;
 const SDL_WINDOWPOS_UNDEFINED = SDL_WINDOWPOS_UNDEFINED_MASK or 0;
-function SDL_WINDOWPOS_ISUNDEFINED(X: Variant): Variant;
+function SDL_WINDOWPOS_ISUNDEFINED(X: cint): Boolean;
 
 
   {**
    *  Used to indicate that the window position should be centered.
    *}
 const SDL_WINDOWPOS_CENTERED_MASK = $2FFF0000;
-function SDL_WINDOWPOS_CENTERED_DISPLAY(X: Variant): Variant;
+function SDL_WINDOWPOS_CENTERED_DISPLAY(X: cint): cint;
 const SDL_WINDOWPOS_CENTERED = SDL_WINDOWPOS_CENTERED_MASK or 0;
-function SDL_WINDOWPOS_ISCENTERED(X: Variant): Variant;
+function SDL_WINDOWPOS_ISCENTERED(X: cint): Boolean;
 
   {**
    *  Event subtype for window events
@@ -409,7 +409,7 @@ function SDL_GetDesktopDisplayMode(displayIndex: cint; mode: PSDL_DisplayMode): 
    *}
 
 function SDL_GetCurrentDisplayMode(displayIndex: cint; mode: PSDL_DisplayMode): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCurrentDisplayIndex' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCurrentDisplayMode' {$ENDIF} {$ENDIF};
 
   {**
    *  Get the closest match to the requested display mode.
@@ -613,7 +613,7 @@ function SDL_GetWindowFlags(window: PSDL_Window): TSDL_WindowFlags; cdecl;
    *}
 
 procedure SDL_SetWindowTitle(window: PSDL_Window; const title: PAnsiChar); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowTitle' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowTitle' {$ENDIF} {$ENDIF};
 
   {**
    *  Get the title of a window, in UTF-8 format.
@@ -756,7 +756,7 @@ function SDL_GetWindowBordersSize(window: PSDL_Window; top, left, bottom, right:
    * \sa SDL_CreateWindow
    * \sa SDL_GetWindowSize
    *}
-procedure SDL_GetWindowSizeInPixels(window: PSDL_Window; w, h: pcuint); cdecl;
+procedure SDL_GetWindowSizeInPixels(window: PSDL_Window; w, h: pcint); cdecl;
   external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetWindowSizeInPixels' {$ENDIF} {$ENDIF};
 
   {**
@@ -1099,7 +1099,7 @@ function SDL_GetWindowMouseGrab(window: PSDL_Window): TSDL_Bool; cdecl;
    *  SDL_GetWindowMouseRect()
    *}
 
-procedure SDL_SetWindowMouseRect(window: PSDL_Window; rect: PSDL_Rect); cdecl;
+function SDL_SetWindowMouseRect(window: PSDL_Window; rect: PSDL_Rect): cint; cdecl;
   external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetWindowMouseRect' {$ENDIF} {$ENDIF};
 
   {**

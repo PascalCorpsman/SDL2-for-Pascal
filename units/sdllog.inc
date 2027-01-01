@@ -142,7 +142,7 @@ procedure SDL_LogMessage(category: TSDL_LogCategory; priority: TSDL_LogPriority;
 {**
  *  \brief Log a message with the specified category and priority.
  *}
-procedure SDL_LogMessageV(category: TSDL_LogCategory; priority: TSDL_LogPriority; const fmt: PAnsiChar; ap: array of const); cdecl;
+procedure SDL_LogMessageV(category: TSDL_LogCategory; priority: TSDL_LogPriority; const fmt: PAnsiChar; ap: Pointer {va_list}); cdecl;
   external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogMessageV' {$ENDIF} {$ENDIF};
 
 {**

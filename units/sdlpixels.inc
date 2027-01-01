@@ -197,7 +197,7 @@ SDL2-for-Pascal: Is it worth translating these macros as they seem to be used
 }
 
 {* The flag is set to 1 because 0x1? is not in the printable ASCII range *}
-function SDL_ISPIXELFORMAT_FOURCC(format: Variant): Boolean;
+function SDL_ISPIXELFORMAT_FOURCC(format: cuint32): Boolean;
 
 {* Note: If you modify this list, update SDL_GetPixelFormatName() *}
 const
@@ -231,7 +231,7 @@ const
                                 (0 shl 0);
 
     SDL_PIXELFORMAT_INDEX8 =    (1 shl 28)                      or
-                                (SDL_PIXELTYPE_PACKED8 shl 24)  or
+                                (SDL_PIXELTYPE_INDEX8 shl 24)   or
                                 (0 shl 20)                      or
                                 (0 shl 16)                      or
                                 (8 shl 8)                       or
@@ -331,7 +331,7 @@ const
     SDL_PIXELFORMAT_BGR565 =    (1 shl 28)                      or
                                 (SDL_PIXELTYPE_PACKED16 shl 24) or
                                 (SDL_PACKEDORDER_XBGR shl 20)   or
-                                (SDL_PACKEDLAYOUT_1555 shl 16)  or
+                                (SDL_PACKEDLAYOUT_565 shl 16)   or
                                 (16 shl 8)                      or
                                 (2 shl 0);
 
@@ -400,7 +400,7 @@ const
 
     SDL_PIXELFORMAT_BGRA8888 =  (1 shl 28)                      or
                                 (SDL_PIXELTYPE_PACKED32 shl 24) or
-                                (SDL_PACKEDORDER_RGBX shl 20)   or
+                                (SDL_PACKEDORDER_BGRA shl 20)   or
                                 (SDL_PACKEDLAYOUT_8888 shl 16)  or
                                 (32 shl 8)                      or
                                 (4 shl 0);
@@ -465,7 +465,7 @@ const
                            (cuint32('2') shl 16) or
                            (cuint32('1') shl 24);
     {**< Android video texture format *}
-    SDL_PIXELFORMAT_EXTERMAL_OES
+    SDL_PIXELFORMAT_EXTERNAL_OES
                          = (cuint32('O')       ) or
                            (cuint32('E') shl  8) or
                            (cuint32('S') shl 16) or

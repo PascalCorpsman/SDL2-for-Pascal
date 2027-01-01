@@ -18,6 +18,9 @@ type
   PPSDL_Mutex = ^PSDL_Mutex;
   PSDL_Mutex = Type Pointer;
 
+type
+  TSDL_CreateMutex_func = function(): PSDL_Mutex; cdecl;
+var
 {**
  * Create a new mutex.
  *
@@ -33,8 +36,7 @@ type
  *
  * \since This function is available since SDL 2.0.0.
  *}
-function SDL_CreateMutex: PSDL_Mutex; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateMutex' {$ENDIF} {$ENDIF};
+  SDL_CreateMutex : TSDL_CreateMutex_func = Nil;
 
 type
   TSDL_LockMutex_func = function(mutex: PSDL_Mutex): cint; cdecl;
@@ -301,6 +303,9 @@ type
    *}
   PSDL_Cond = Type Pointer;
 
+type
+  TSDL_CreateCond_func = function(): PSDL_Cond; cdecl;
+var
 {**
  * Create a condition variable.
  *
@@ -309,8 +314,7 @@ type
  *
  * \since This function is available since SDL 2.0.0.
  *}
-function SDL_CreateCond: PSDL_Cond; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CreateCond' {$ENDIF} {$ENDIF};
+  SDL_CreateCond : TSDL_CreateCond_func = Nil;
 
 type
   TSDL_DestroyCond_proc = procedure(cond: PSDL_Cond); cdecl;

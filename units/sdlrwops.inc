@@ -91,7 +91,7 @@ type
 
   TStdio = record
     autoclose: TSDL_Bool;
-    fp: file;               // Is this appropriate? C FILE --> Pascal file
+    fp: Pointer;            // C: FILE*
   end;
   
   TMem = record
@@ -105,7 +105,7 @@ type
     data2: Pointer;
   end;
 
-  TSDL_RWops = packed record
+  TSDL_RWops = record
     size: TSize;
     seek: TSeek;
     read: TRead;
@@ -114,7 +114,8 @@ type
 
     _type: cuint32;
 
-    case hidden: cint of
+    // "hidden" is only the name of the union in C, there is no such field.
+    case cint of
       {$IFDEF ANDROID}
       0: (androidio: TAndroidIO);
       {$ENDIF}
@@ -171,7 +172,7 @@ function SDL_RWsize(context: PSDL_RWops): cint64; cdecl;
  *  \return the final offset in the data stream, or -1 on error.
  *}
 function SDL_RWseek(context: PSDL_RWops; offset: cint64; whence: cint): cint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_RWseek' {$ENDIF} {$ENDIF};
+  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_RWseek' {$ENDIF} {$ENDIF};
 
 {**
  *  Return the current offset in the data stream, or -1 on error.

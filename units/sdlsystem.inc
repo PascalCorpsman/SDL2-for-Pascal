@@ -103,7 +103,7 @@ function SDL_RenderGetD3D12Device(renderer:PSDL_Renderer):PID3D12Device; cdecl;
  * \since This function is available since SDL 2.0.2.
  *}
 function SDL_DXGIGetOutputInfo(displayIndex: cint; adapterIndex, outputIndex: pcint): TSDL_Bool;
-  external SDL_LibName;
+  cdecl; external SDL_LibName;
 {$ENDIF WIN32 OR WIN64}
 
 
@@ -496,7 +496,7 @@ function SDL_WinRTGetFSPathUNICODE(pathType :TSDL_WinRT_Path):PWideChar;
    *      SDL_WinRT_Path for more information on which path types are
    *      supported where.
    *}
-function SDL_WinRTGetFSPathUTF8(pathType :TSDL_WinRT_Path):PChar;
+function SDL_WinRTGetFSPathUTF8(pathType :TSDL_WinRT_Path):PAnsiChar;
    cdecl; external SDL_LibName;
 
 

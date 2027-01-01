@@ -130,6 +130,25 @@ jobs:
       - name: Test 2 - Run Version Test
         run: |
           ./tests/testversion
+      - name: Test 3 - Compile Macro Test
+        uses: suve/GHActions-FPC@v0.4.0
+        with:
+          source: tests/testmacros.pas
+          verbosity: ewnh
+      - name: Test 3 - Run Macro Test
+        run: |
+          ./tests/testmacros
+      - name: Test 4 - Compile Runtime Loading Test
+        uses: suve/GHActions-FPC@v0.4.0
+        with:
+          source: tests/testruntimeloading.pas
+          flags: B dSDL_RUNTIME_LOADING
+          verbosity: ewnh
+      - name: Test 4 - Run Runtime Loading Test
+        run: |
+          export SDL_VIDEODRIVER=dummy
+          export SDL_AUDIODRIVER=dummy
+          ./tests/testruntimeloading
   windows-2022:
     runs-on: windows-2022
     steps:

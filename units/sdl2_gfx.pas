@@ -314,7 +314,7 @@ Function polygonColor(renderer: PSDL_Renderer; Const vx, vy: pcint16; n: cint32;
    external GFX_LibName {$IFDEF DELMAC} name '_polygonColor' {$ENDIF};
    
 Function polygonRGBA(renderer: PSDL_Renderer; Const vx, vy: pcint16; n: cint32; r, g, b, a: cuint8):cint32; cdecl;
-   external GFX_LibName {$IFDEF DELMAC} name '_polugonRGBA' {$ENDIF};
+   external GFX_LibName {$IFDEF DELMAC} name '_polygonRGBA' {$ENDIF};
 
 { AA-Polygon }
 
@@ -444,9 +444,9 @@ Function SDL_imageFilterBitNegation(Src1, Dest : pcuint8; Length:cuint32):cint32
 Function SDL_imageFilterAddByte(Src1, Dest : pcuint8; Length:cuint32; C : cuint8):cint32; cdecl;
    external GFX_LibName {$IFDEF DELMAC} name '_SDL_imageFilterAddByte' {$ENDIF};
 
-//  SDL_imageFilterAddUsInt32: D = saturation255(S + (usInt32)C)
-Function SDL_imageFilterAddUsInt32(Src1, Dest : pcuint8; Length:cuint32; C : cuint32):cint32; cdecl;
-   external GFX_LibName {$IFDEF DELMAC} name '_SDL_imageFilterAddUsInt32' {$ENDIF};
+//  SDL_imageFilterAddUint: D = saturation255(S + (usInt32)C)
+Function SDL_imageFilterAddUint(Src1, Dest : pcuint8; Length:cuint32; C : cuint32):cint32; cdecl;
+   external GFX_LibName {$IFDEF DELMAC} name '_SDL_imageFilterAddUint' {$ENDIF};
 
 //  SDL_imageFilterAddByteToHalf: D = saturation255(S/2 + C)
 Function SDL_imageFilterAddByteToHalf(Src1, Dest : pcuint8; Length:cuint32; C : cuint8):cint32; cdecl;
@@ -457,18 +457,18 @@ Function SDL_imageFilterAddByteToHalf(Src1, Dest : pcuint8; Length:cuint32; C : 
 Function SDL_imageFilterSubByte(Src1, Dest : pcuint8; Length:cuint32; C : cuint8):cint32; cdecl;
    external GFX_LibName {$IFDEF DELMAC} name '_SDL_imageFilterSubByte' {$ENDIF};
 
-//  SDL_imageFilterSubUsInt32: D = saturation0(S - (usInt32)C)
-Function SDL_imageFilterSubUsInt32(Src1, Dest : pcuint8; Length:cuint32; C : cuint32):cint32; cdecl;
-   external GFX_LibName {$IFDEF DELMAC} name '_SDL_imageFilterSubUsInt32' {$ENDIF};
+//  SDL_imageFilterSubUint: D = saturation0(S - (usInt32)C)
+Function SDL_imageFilterSubUint(Src1, Dest : pcuint8; Length:cuint32; C : cuint32):cint32; cdecl;
+   external GFX_LibName {$IFDEF DELMAC} name '_SDL_imageFilterSubUint' {$ENDIF};
 
 
 //  SDL_imageFilterShiftRight: D = saturation0(S >> N)
 Function SDL_imageFilterShiftRight(Src1, Dest : pcuint8; Length:cuint32; N : cuint8):cint32; cdecl;
    external GFX_LibName {$IFDEF DELMAC} name '_SDL_imageFilterShiftRight' {$ENDIF};
 
-//  SDL_imageFilterShiftRightUsInt32: D = saturation0((usInt32)S >> N)
-Function SDL_imageFilterShiftRightUsInt32(Src1, Dest : pcuint8; Length:cuint32; N : cuint8):cint32; cdecl;
-   external GFX_LibName {$IFDEF DELMAC} name '_SDL_imageFilterShiftRightUsInt32' {$ENDIF};
+//  SDL_imageFilterShiftRightUint: D = saturation0((usInt32)S >> N)
+Function SDL_imageFilterShiftRightUint(Src1, Dest : pcuint8; Length:cuint32; N : cuint8):cint32; cdecl;
+   external GFX_LibName {$IFDEF DELMAC} name '_SDL_imageFilterShiftRightUint' {$ENDIF};
 
 
 //  SDL_imageFilterMultByByte: D = saturation255(S * C)
@@ -484,9 +484,9 @@ Function SDL_imageFilterShiftRightAndMultByByte(Src1, Dest : pcuint8; Length:cui
 Function SDL_imageFilterShiftLeftByte(Src1, Dest : pcuint8; Length:cuint32; N: cuint8):cint32; cdecl;
    external GFX_LibName {$IFDEF DELMAC} name '_SDL_imageFilterShiftLeftByte' {$ENDIF};
 
-//  SDL_imageFilterShiftLeftUsInt32: D = ((usInt32)S << N)
-Function SDL_imageFilterShiftLeftUsInt32(Src1, Dest : pcuint8; Length:cuint32; N:cuint8):cint32; cdecl;
-   external GFX_LibName {$IFDEF DELMAC} name '_SDL_imageFilterShiftLeftUsInt32' {$ENDIF};
+//  SDL_imageFilterShiftLeftUint: D = ((usInt32)S << N)
+Function SDL_imageFilterShiftLeftUint(Src1, Dest : pcuint8; Length:cuint32; N:cuint8):cint32; cdecl;
+   external GFX_LibName {$IFDEF DELMAC} name '_SDL_imageFilterShiftLeftUint' {$ENDIF};
 
 //  SDL_imageFilterShiftLeft: D = saturation255(S << N)
 Function SDL_imageFilterShiftLeft(Src1, Dest : pcuint8; Length:cuint32; N : cuint8):cint32; cdecl;

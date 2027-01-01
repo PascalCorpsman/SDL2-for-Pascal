@@ -1,5 +1,8 @@
 // based on SDL_misc.h
 
+type
+  TSDL_OpenURL_func = function(const url: PAnsiChar): cint; cdecl;
+var
 {**
  * \brief Open an URL / URI in the browser or other
  *
@@ -25,5 +28,4 @@
  * \param url A valid URL to open.
  * \return 0 on success, or -1 on error.
  *}
-function SDL_OpenURL(const url: PAnsiChar): cint; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_OpenURL' {$ENDIF} {$ENDIF};
+  SDL_OpenURL : TSDL_OpenURL_func = Nil;

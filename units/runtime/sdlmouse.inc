@@ -38,6 +38,9 @@ const
 
   {* Function prototypes *}
 
+type
+  TSDL_GetMouseFocus_func = function(): PSDL_Window; cdecl;
+var
   {**
  * Get the window which currently has mouse focus.
  *
@@ -45,8 +48,7 @@ const
  *
  * \since This function is available since SDL 2.0.0.
  *}
-function SDL_GetMouseFocus: PSDL_Window; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetMouseFocus' {$ENDIF}{$ENDIF};
+  SDL_GetMouseFocus : TSDL_GetMouseFocus_func = Nil;
 
 type
   TSDL_GetMouseState_func = function(x: pcint; y: pcint): cuint32; cdecl;
@@ -262,6 +264,9 @@ var
   SDL_CaptureMouse : TSDL_CaptureMouse_func = Nil;
 
 
+type
+  TSDL_GetRelativeMouseMode_func = function(): TSDL_Bool; cdecl;
+var
   {**
  * Query whether relative mouse mode is enabled.
  *
@@ -271,8 +276,7 @@ var
  *
  * \sa SDL_SetRelativeMouseMode
  *}
-function SDL_GetRelativeMouseMode: TSDL_Bool; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetRelativeMouseMode' {$ENDIF}{$ENDIF};
+  SDL_GetRelativeMouseMode : TSDL_GetRelativeMouseMode_func = Nil;
 
   {**
  * Create a cursor using the specified bitmap data and mask (in MSB format).
@@ -385,6 +389,9 @@ var
   SDL_SetCursor : TSDL_SetCursor_proc = Nil;
 
 
+type
+  TSDL_GetCursor_func = function(): PSDL_Cursor; cdecl;
+var
   {**
  * Get the active cursor.
  *
@@ -397,9 +404,12 @@ var
  *
  * \sa SDL_SetCursor
  *}
-function SDL_GetCursor: PSDL_Cursor; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCursor' {$ENDIF}{$ENDIF};
+  SDL_GetCursor : TSDL_GetCursor_func = Nil;
+
   
+type
+  TSDL_GetDefaultCursor_func = function(): PSDL_Cursor; cdecl;
+var
   {**
  * Get the default cursor.
  *
@@ -409,8 +419,7 @@ function SDL_GetCursor: PSDL_Cursor; cdecl;
  *
  * \sa SDL_CreateSystemCursor
  *}
-function SDL_GetDefaultCursor: PSDL_Cursor; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetDefaultCursor' {$ENDIF}{$ENDIF};
+  SDL_GetDefaultCursor : TSDL_GetDefaultCursor_func = Nil;
 
 type
   TSDL_FreeCursor_proc = procedure(cursor: PSDL_Cursor); cdecl;

@@ -10,6 +10,9 @@ type
 		country: PAnsiChar;
 	end;
 
+type
+  TSDL_GetPreferredLocales_func = function(): PSDL_Locale; cdecl;
+var
 {**
  *  \brief Report the user's preferred locale.
  *
@@ -50,5 +53,4 @@ type
  *   \return array of locales, terminated with a locale with a NIL language
  *           field. Will return NIL on error.
  *}
-function SDL_GetPreferredLocales(): PSDL_Locale; cdecl;
-	external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPreferredLocales' {$ENDIF} {$ENDIF};
+  SDL_GetPreferredLocales : TSDL_GetPreferredLocales_func = Nil;

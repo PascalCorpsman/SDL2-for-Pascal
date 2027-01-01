@@ -176,7 +176,7 @@ var
 
 
 type
-  TSDL_LogMessageV_proc = procedure(category: TSDL_LogCategory; priority: TSDL_LogPriority; const fmt: PAnsiChar; ap: array of const); cdecl;
+  TSDL_LogMessageV_proc = procedure(category: TSDL_LogCategory; priority: TSDL_LogPriority; const fmt: PAnsiChar; ap: Pointer {va_list}); cdecl;
 var
 {**
  *  \brief Log a message with the specified category and priority.
@@ -196,17 +196,21 @@ type
     priority: TSDL_LogPriority;
     const msg: PAnsiChar); cdecl;
 
+type
+  TSDL_LogGetOutputFunction_proc = procedure(callback: PSDL_LogOutputFunction; userdata: PPointer); cdecl;
+var
 {**
  *  \brief Get the current log output function.
  *}
-procedure SDL_LogGetOutputFunction(callback: PSDL_LogOutputFunction; userdata: PPointer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogGetOutputFunction' {$ENDIF} {$ENDIF};
+  SDL_LogGetOutputFunction : TSDL_LogGetOutputFunction_proc = Nil;
 
+type
+  TSDL_LogSetOutputFunction_proc = procedure(callback: TSDL_LogOutputFunction; userdata: Pointer); cdecl;
+var
 {**
  *  \brief This function allows you to replace the default log output
  *         function with one of your own.
  *}
-procedure SDL_LogSetOutputFunction(callback: TSDL_LogOutputFunction; userdata: Pointer); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LogSetOutputFunction' {$ENDIF} {$ENDIF};
+  SDL_LogSetOutputFunction : TSDL_LogSetOutputFunction_proc = Nil;
 
 {$ENDIF}

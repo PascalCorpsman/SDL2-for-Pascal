@@ -407,7 +407,7 @@ function SDL_LockTextureToSurface(texture: PSDL_Texture; const rect: PSDL_Rect; 
    *
    *   SDL_LockTexture()
    *}
-procedure SDL_UnlockTexture(texture: PSDL_Texture) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LockTexture' {$ENDIF} {$ENDIF};
+procedure SDL_UnlockTexture(texture: PSDL_Texture) cdecl; external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnlockTexture' {$ENDIF} {$ENDIF};
 
   {**
    *  Determines whether a window supports the use of render targets

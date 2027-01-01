@@ -97,44 +97,35 @@ var
  *)
   SDL_free : TSDL_free_func = Nil;
 
+type
+  TSDL_GetOriginalMemoryFunctions_proc = procedure( malloc_func: PSDL_malloc_func; calloc_func: PSDL_calloc_func; realloc_func: PSDL_realloc_func; free_func: PSDL_free_func ); cdecl;
+var
 {**
  * Get the original set of SDL memory functions
  *
  * \since This function is available since SDL 2.24.0.
  *}
-procedure SDL_GetOriginalMemoryFunctions(
-  malloc_func: PSDL_malloc_func;
-  calloc_func: PSDL_calloc_func;
-  realloc_func: PSDL_realloc_func;
-  free_func: PSDL_free_func
-); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetOriginalMemoryFunctions' {$ENDIF} {$ENDIF};
+  SDL_GetOriginalMemoryFunctions : TSDL_GetOriginalMemoryFunctions_proc = Nil;
 
+type
+  TSDL_GetMemoryFunctions_proc = procedure( malloc_func: PSDL_malloc_func; calloc_func: PSDL_calloc_func; realloc_func: PSDL_realloc_func; free_func: PSDL_free_func ); cdecl;
+var
 (**
  * Get the current set of SDL memory functions
  *
  * \since This function is available since SDL 2.0.7.
  *)
-procedure SDL_GetMemoryFunctions(
-  malloc_func: PSDL_malloc_func;
-  calloc_func: PSDL_calloc_func;
-  realloc_func: PSDL_realloc_func;
-  free_func: PSDL_free_func
-); cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetMemoryFunctions' {$ENDIF} {$ENDIF};
+  SDL_GetMemoryFunctions : TSDL_GetMemoryFunctions_proc = Nil;
 
+type
+  TSDL_SetMemoryFunctions_func = function( malloc_func: TSDL_malloc_func; calloc_func: TSDL_calloc_func; realloc_func: TSDL_realloc_func; free_func: TSDL_free_func ): cint; cdecl;
+var
 (**
  * Replace SDL's memory allocation functions with a custom set
  *
  * \since This function is available since SDL 2.0.7.
  *)
-function SDL_SetMemoryFunctions(
-  malloc_func: TSDL_malloc_func;
-  calloc_func: TSDL_calloc_func;
-  realloc_func: TSDL_realloc_func;
-  free_func: TSDL_free_func
-): cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_SetMemoryFunctions' {$ENDIF} {$ENDIF};
+  SDL_SetMemoryFunctions : TSDL_SetMemoryFunctions_func = Nil;
 
 type
   TSDL_GetNumAllocations_func = function(): cint; cdecl;

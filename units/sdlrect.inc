@@ -181,7 +181,7 @@ function SDL_IntersectFRect(const a, b: PSDL_FRect; result: PSDL_FRect): TSDL_Bo
  *
  * \since This function is available since SDL 2.0.22.
  *}
-function SDL_UnionFRect(const a, b: PSDL_FRect; result: PSDL_FRect): TSDL_Bool; cdecl;
+procedure SDL_UnionFRect(const a, b: PSDL_FRect; result: PSDL_FRect); cdecl;
   external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_UnionFRect' {$ENDIF} {$ENDIF};
 
 {**

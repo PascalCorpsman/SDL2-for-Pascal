@@ -91,7 +91,7 @@ type
 
   TStdio = record
     autoclose: TSDL_Bool;
-    fp: file;               // Is this appropriate? C FILE --> Pascal file
+    fp: Pointer;            // C: FILE*
   end;
   
   TMem = record
@@ -105,7 +105,7 @@ type
     data2: Pointer;
   end;
 
-  TSDL_RWops = packed record
+  TSDL_RWops = record
     size: TSize;
     seek: TSeek;
     read: TRead;
@@ -114,7 +114,8 @@ type
 
     _type: cuint32;
 
-    case hidden: cint of
+    // "hidden" is only the name of the union in C, there is no such field.
+    case cint of
       {$IFDEF ANDROID}
       0: (androidio: TAndroidIO);
       {$ENDIF}
@@ -158,9 +159,11 @@ var
   SDL_RWFromConstMem : TSDL_RWFromConstMem_func = Nil;
 
 
+type
+  TSDL_AllocRW_func = function(): PSDL_RWops; cdecl;
+var
 {*RWFrom functions*}
-function SDL_AllocRW: PSDL_RWops; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AllocRW' {$ENDIF} {$ENDIF};
+  SDL_AllocRW : TSDL_AllocRW_func = Nil;
 
 type
   TSDL_FreeRW_proc = procedure(area: PSDL_RWops); cdecl;

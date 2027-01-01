@@ -37,6 +37,9 @@ var
   SDL_LoadObject : TSDL_LoadObject_func = Nil;
 
 
+type
+  TSDL_LoadFunction_func = function(handle: Pointer; name: PAnsiChar): Pointer; cdecl;
+var
 {*
  * Look up the address of the named function in a shared object.
  *
@@ -62,8 +65,7 @@ var
  * \sa SDL_LoadObject
  * \sa SDL_UnloadObject
   }
-function SDL_LoadFunction(handle: Pointer; name: PAnsiChar): Pointer; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LoadFunction' {$ENDIF} {$ENDIF};
+  SDL_LoadFunction : TSDL_LoadFunction_func = Nil;
 
 type
   TSDL_UnloadObject_proc = procedure(handle: Pointer); cdecl;

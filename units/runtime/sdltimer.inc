@@ -1,13 +1,18 @@
 // based on "sdl_timer.h" (2.0.14)
 
+type
+  TSDL_GetTicks_func = function(): cuint32; cdecl;
+var
 {**
  *  Get the number of milliseconds since the SDL library initialization.
  *
  *  This value wraps if the program runs for more than ~49 days.
  *}
-function SDL_GetTicks: cuint32; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTicks' {$ENDIF} {$ENDIF};
+  SDL_GetTicks : TSDL_GetTicks_func = Nil;
 
+type
+  TSDL_GetTicks64_func = function(): cuint64; cdecl;
+var
 {**
  * Get the number of milliseconds since SDL library initialization.
  *
@@ -16,8 +21,7 @@ function SDL_GetTicks: cuint32; cdecl;
  * the 32-bit overflow every ~49 days that SDL_GetTicks() suffers from. 64-bit
  * values from this function can be safely compared directly.
  *}
-function SDL_GetTicks64: cuint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetTicks64' {$ENDIF} {$ENDIF};
+  SDL_GetTicks64 : TSDL_GetTicks64_func = Nil;
 
 {**
  * \brief Compare SDL ticks values, and return true if A has passed B
@@ -29,20 +33,23 @@ function SDL_GetTicks64: cuint64; cdecl;
  *  ]
  *}
 // #define SDL_TICKS_PASSED(A, B)  ((Sint32)((B) - (A)) <= 0)
-{ Type conversion unnecessary bc. types are declared in func. param. list! }
-function SDL_TICKS_PASSED(const A, B: cint32): Boolean;
+function SDL_TICKS_PASSED(const A, B: cuint32): Boolean;
 
+type
+  TSDL_GetPerformanceCounter_func = function(): cuint64; cdecl;
+var
 {**
  *  Get the current value of the high resolution counter
  *}
-function SDL_GetPerformanceCounter: cuint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPerformanceCounter' {$ENDIF} {$ENDIF};
+  SDL_GetPerformanceCounter : TSDL_GetPerformanceCounter_func = Nil;
 
+type
+  TSDL_GetPerformanceFrequency_func = function(): cuint64; cdecl;
+var
 {**
  *  Get the count per second of the high resolution counter
  *}
-function SDL_GetPerformanceFrequency: cuint64; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetPerformanceFrequency' {$ENDIF} {$ENDIF};
+  SDL_GetPerformanceFrequency : TSDL_GetPerformanceFrequency_func = Nil;
 
 type
   TSDL_Delay_proc = procedure(ms: cuint32); cdecl;

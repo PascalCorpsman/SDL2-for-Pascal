@@ -792,6 +792,9 @@ type
 
   {* Function prototypes *}
 
+type
+  TSDL_NumHaptics_func = function(): cint; cdecl;
+var
   {**
  * Count the number of haptic devices attached to the system.
  *
@@ -802,8 +805,7 @@ type
  *
  * \sa SDL_HapticName
  *}
-function SDL_NumHaptics: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_NumHaptics' {$ENDIF} {$ENDIF};
+  SDL_NumHaptics : TSDL_NumHaptics_func = Nil;
 
 type
   TSDL_HapticName_func = function(device_index: cint): PAnsiChar; cdecl;
@@ -892,6 +894,9 @@ var
   SDL_HapticIndex : TSDL_HapticIndex_func = Nil;
 
 
+type
+  TSDL_MouseIsHaptic_func = function(): cint; cdecl;
+var
   {**
  * Query whether or not the current mouse has haptic capabilities.
  *
@@ -901,9 +906,11 @@ var
  *
  * \sa SDL_HapticOpenFromMouse
  *}
-function SDL_MouseIsHaptic: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_MouseInHaptic' {$ENDIF} {$ENDIF};
+  SDL_MouseIsHaptic : TSDL_MouseIsHaptic_func = Nil;
 
+type
+  TSDL_HapticOpenFromMouse_func = function(): PSDL_Haptic; cdecl;
+var
   {**
  * Try to open a haptic device from the current mouse.
  *
@@ -915,8 +922,7 @@ function SDL_MouseIsHaptic: cint; cdecl;
  * \sa SDL_HapticOpen
  * \sa SDL_MouseIsHaptic
  *}
-function SDL_HapticOpenFromMouse: PSDL_Haptic; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_HapticOpenFromMouse' {$ENDIF} {$ENDIF};
+  SDL_HapticOpenFromMouse : TSDL_HapticOpenFromMouse_func = Nil;
 
 type
   TSDL_JoystickIsHaptic_func = function(joystick: PSDL_Joystick): cint; cdecl;

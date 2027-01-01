@@ -99,9 +99,11 @@ const
   SDL_AUDIO_ALLOW_FREQUENCY_CHANGE  = $00000001;
   SDL_AUDIO_ALLOW_FORMAT_CHANGE     = $00000002;
   SDL_AUDIO_ALLOW_CHANNELS_CHANGE   = $00000004;
+  SDL_AUDIO_ALLOW_SAMPLES_CHANGE    = $00000008;
   SDL_AUDIO_ALLOW_ANY_CHANGE        = (SDL_AUDIO_ALLOW_FREQUENCY_CHANGE or
                                        SDL_AUDIO_ALLOW_FORMAT_CHANGE or
-                                                SDL_AUDIO_ALLOW_CHANNELS_CHANGE);
+                                       SDL_AUDIO_ALLOW_CHANNELS_CHANGE or
+                                       SDL_AUDIO_ALLOW_SAMPLES_CHANGE);
 
   {*Audio flags*}
 
@@ -200,6 +202,9 @@ type
    *  order that they are normally initialized by default.
    *}
 
+type
+  TSDL_GetNumAudioDrivers_func = function(): cint; cdecl;
+var
   {**
    * Use this function to get the number of built-in audio drivers.
    *
@@ -219,8 +224,7 @@ type
    *
    * \sa SDL_GetAudioDriver
    *}
-function SDL_GetNumAudioDrivers: cint; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetNumAudioDrivers' {$ENDIF} {$ENDIF};
+  SDL_GetNumAudioDrivers : TSDL_GetNumAudioDrivers_func = Nil;
 
 type
   TSDL_GetAudioDriver_func = function(index: cint): PAnsiChar; cdecl;
@@ -277,6 +281,9 @@ var
   SDL_AudioInit : TSDL_AudioInit_func = Nil;
 
 
+type
+  TSDL_AudioQuit_proc = procedure(); cdecl;
+var
 {**
  * Use this function to shut down audio if you initialized it with
  * SDL_AudioInit().
@@ -289,9 +296,11 @@ var
  *
  * \sa SDL_AudioInit
  *}
-procedure SDL_AudioQuit; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_AudioQuit' {$ENDIF} {$ENDIF};
+  SDL_AudioQuit : TSDL_AudioQuit_proc = Nil;
 
+type
+  TSDL_GetCurrentAudioDriver_func = function(): PAnsiChar; cdecl;
+var
   {**
  * Get the name of the current audio driver.
  *
@@ -308,8 +317,7 @@ procedure SDL_AudioQuit; cdecl;
  *
  * \sa SDL_AudioInit
  *}
-function SDL_GetCurrentAudioDriver: PAnsiChar; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetCurrentAudioDriver' {$ENDIF} {$ENDIF};
+  SDL_GetCurrentAudioDriver : TSDL_GetCurrentAudioDriver_func = Nil;
 
 type
   TSDL_OpenAudio_func = function(desired: PSDL_AudioSpec; obtained: PSDL_AudioSpec): cint; cdecl;
@@ -659,6 +667,9 @@ const
   SDL_AUDIO_PLAYING = TSDL_AudioStatus(1);
   SDL_AUDIO_PAUSED  = TSDL_AudioStatus(2);
 
+type
+  TSDL_GetAudioStatus_func = function(): TSDL_AudioStatus; cdecl;
+var
 {**
  * This function is a legacy means of querying the audio device.
  *
@@ -677,8 +688,7 @@ const
  *
  * \sa SDL_GetAudioDeviceStatus
  *}
-function SDL_GetAudioStatus: TSDL_AudioStatus; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_GetAudioStatus' {$ENDIF} {$ENDIF};
+  SDL_GetAudioStatus : TSDL_GetAudioStatus_func = Nil;
 
 type
   TSDL_GetAudioDeviceStatus_func = function(dev: TSDL_AudioDeviceID): TSDL_AudioStatus; cdecl;
@@ -1394,6 +1404,9 @@ var
    *  function or you will cause deadlock.
    *}
 
+type
+  TSDL_LockAudio_proc = procedure(); cdecl;
+var
 {**
  * This function is a legacy means of locking the audio device.
  *
@@ -1412,8 +1425,7 @@ var
  * \sa SDL_UnlockAudio
  * \sa SDL_UnlockAudioDevice
  *}
-procedure SDL_LockAudio; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_LockAudio' {$ENDIF} {$ENDIF};
+  SDL_LockAudio : TSDL_LockAudio_proc = Nil;
 
 type
   TSDL_LockAudioDevice_proc = procedure(dev: TSDL_AudioDeviceID); cdecl;
@@ -1458,6 +1470,9 @@ var
   SDL_LockAudioDevice : TSDL_LockAudioDevice_proc = Nil;
 
 
+type
+  TSDL_UnlockAudio_proc = procedure(); cdecl;
+var
 {**
  * This function is a legacy means of unlocking the audio device.
  *
@@ -1475,8 +1490,7 @@ var
  * \sa SDL_LockAudio
  * \sa SDL_UnlockAudioDevice
  *}
-procedure SDL_UnlockAudio; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_Unlock' {$ENDIF} {$ENDIF};
+  SDL_UnlockAudio : TSDL_UnlockAudio_proc = Nil;
 
 type
   TSDL_UnlockAudioDevice_proc = procedure(dev: TSDL_AudioDeviceID); cdecl;
@@ -1498,6 +1512,9 @@ var
 
 {*Audio lock functions*}
 
+type
+  TSDL_CloseAudio_proc = procedure(); cdecl;
+var
 {**
  * This function is a legacy means of closing the audio device.
  *
@@ -1513,8 +1530,7 @@ var
  *
  * \sa SDL_OpenAudio
  *}
-procedure SDL_CloseAudio; cdecl;
-  external SDL_LibName {$IFDEF DELPHI} {$IFDEF MACOS} name '_SDL_CloseAudio' {$ENDIF} {$ENDIF};
+  SDL_CloseAudio : TSDL_CloseAudio_proc = Nil;
 
 type
   TSDL_CloseAudioDevice_proc = procedure(dev: TSDL_AudioDeviceID); cdecl;
